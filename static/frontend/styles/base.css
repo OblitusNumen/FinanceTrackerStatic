@@ -83,7 +83,13 @@ button:disabled{opacity:.55;cursor:wait}
 .dateControl input:user-invalid{outline:2px solid #b64238;outline-offset:-1px}
 .dateControl button[aria-label]{position:absolute;right:2px;top:50%;transform:translateY(-50%);padding:7px;display:grid;place-items:center;background:transparent;color:#246858}
 .dateControl .glyph{width:17px;height:17px}
-.monthBar .dateControl{width:140px}
+.dateControl[data-month-label]{width:180px}
+.dateControl[data-month-label]:has(input[type=text]:valid:not(:focus))::before{
+  content:attr(data-month-label);position:absolute;inset-inline:11px 33px;pointer-events:none;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;font-weight:500
+}
+.dateControl[data-month-label] input[type=text]:valid:not(:focus){color:transparent}
+.monthBar .dateControl{width:182px}
 .monthBar input{min-height:40px}
 .monthBar input[type=month]{width:170px}
 .preferences #dateFormat,.preferences #language{width:118px}

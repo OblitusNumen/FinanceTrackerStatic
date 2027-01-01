@@ -1,11 +1,15 @@
 import {ui,today} from '../state.mjs'
-import {monthLabel,parseDateInput,reportDate,shift} from '../domain/periods.mjs'
+import {parseDateInput,reportDate,shift} from '../domain/periods.mjs'
 import {icon} from './icons.mjs'
 
 const selector='input[type=date],input[type=month]'
 const t=(ru,en)=>ui.language==='en'?en:ru
 const pad=n=>String(n).padStart(2,'0')
 const shortMonth=key=>new Date(key+'-01T12:00').toLocaleString(ui.language,{month:'short'})
+function namedMonth(key){
+  const name=new Date(key+'-01T12:00').toLocaleString(ui.language,{month:'long'})
+  return name[0].toUpperCase()+name.slice(1)+' '+key.slice(0,4)
+}
 const arrow=(n,label)=>`<button type="button" class="light" data-step="${n}" aria-label="${label}">${icon('right')}</button>`
 const editors=new WeakMap()
 const monthField=field=>field.dataset.dateKind==='month'
@@ -27,6 +31,12 @@ function sync(field,force=false){
   input.placeholder=iso?(month?'YYYY-MM':'YYYY-MM-DD'):
     month?t('ММ.ГГГГ','MM.YYYY'):t('ДД.ММ.ГГГГ','DD.MM.YYYY')
   const value=display(field)
+  if(month){
+    const label=field.parentElement
+    label.dataset.monthLabel=field.value?namedMonth(field.value):''
+    input.setAttribute('aria-label',field.getAttribute('aria-label')||field.closest('label')?.textContent.trim()||t('Месяц','Month'))
+    label.querySelector('button').setAttribute('aria-label',t('Открыть календарь','Open calendar'))
+  }
   if(force||input.dataset.synced!==value){
     input.dataset.synced=value
     input.value=value
@@ -120,7 +130,7 @@ function openCalendar(field){
   function draw(){
     const year=month.slice(0,4)
     const head=`<div class="dateHead">${arrow(-1,t('Назад','Previous'))}
-      <button type="button" data-months ${monthOnly?'disabled':''}>${months?year:monthLabel(month)}</button>
+      <button type="button" data-months ${monthOnly?'disabled':''}>${months?year:namedMonth(month)}</button>
       ${arrow(1,t('Вперёд','Next'))}</div>`
     let cells=''
     if(months){
@@ -144,6 +154,7 @@ function openCalendar(field){
   function finish(value){
     picker.close()
     picker.remove()
+    if(monthOnly)field.parentElement.querySelector('button').focus({preventScroll:true})
     if(value!==undefined)commit(field,value)
   }
   picker.oncancel=e=>{e.preventDefault();finish()}
