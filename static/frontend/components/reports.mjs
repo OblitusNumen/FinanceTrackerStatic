@@ -56,7 +56,7 @@ function alignReport(jump=false){
     for(const group of groups)linkScroll(group.flatMap(area=>[area,area.closest('.matrixPanel').querySelector('.matrixRail')]))
   }
 }
-function linkScroll(nodes){
+export function linkScroll(nodes){
   // Ignore delayed scroll events from mirrored elements during a drag.
   const mirrored=new Map()
   for(const from of nodes)from.onscroll=()=>{

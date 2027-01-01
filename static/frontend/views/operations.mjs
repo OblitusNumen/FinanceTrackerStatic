@@ -8,14 +8,40 @@ import { esc, operationDate, signed, rub } from '../components/format.mjs'
 import { amount, flow, periodFlow, types } from '../domain/cashflow.mjs'
 import { action, newRow, quickAmount } from '../components/rows.mjs'
 import { reportTable } from '../components/sorting.mjs'
+import { linkScroll } from '../components/reports.mjs'
 
-let operationObserver, moreOperations
+let operationObserver, moreOperations, railObserver
 
 const operationBatch=100
-export function unmountOperations(){operationObserver?.disconnect()}
-function observeOperations(){
+export function unmountOperations(){
   operationObserver?.disconnect()
-  if(ui.page!==1||!moreOperations)return
+  railObserver?.disconnect()
+}
+function mountJournalRail(area){
+  const rail=document.createElement('div')
+  rail.className='matrixRail journalRail'
+  rail.tabIndex=0
+  rail.setAttribute('aria-label',ui.language==='en'?'Scroll transactions horizontally':'Горизонтальная прокрутка операций')
+  const track=rail.appendChild(document.createElement('div'))
+  area.after(rail)
+  area.classList.add('journalScroll')
+  linkScroll([area,rail])
+  const size=()=>{
+    rail.hidden=area.scrollWidth<=area.clientWidth
+    track.style.width=area.scrollWidth+'px'
+    rail.scrollLeft=area.scrollLeft
+  }
+  size()
+  railObserver=new ResizeObserver(size)
+  railObserver.observe(area)
+  railObserver.observe(area.querySelector('table'))
+}
+function observeOperations(){
+  unmountOperations()
+  if(ui.page!==1)return
+  const area=document.querySelector('#view .scroll')
+  if(area)mountJournalRail(area)
+  if(!moreOperations)return
   const body=document.querySelector('#rows tbody')
   const append=moreOperations
   const observer=new IntersectionObserver(entries=>{

@@ -23,6 +23,9 @@
 .matrix .quickInput{max-width:100%;font:inherit}
 
 #rows{container-type:inline-size}
+.scroll.journalScroll{max-height:none;scrollbar-width:none}
+.journalScroll::-webkit-scrollbar{display:none}
+.journalRail{overscroll-behavior-x:contain}
 #rows .scroll{max-height:none;overflow-x:auto}
 @container(min-width:850px){
   #rows .scroll{overflow:visible}
