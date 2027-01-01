@@ -8,7 +8,7 @@ import { gridDiscard } from './views/settings.mjs'
 import { filteredOps, observeOperations, operationBatch } from './views/operations.mjs'
 import { overviewRange, today } from './domain/periods.mjs'
 import { customRange } from './views/overview.mjs'
-import { openHomeMode, openSection, openLanguage } from './router.mjs'
+import { openHomeMode, openSection, openLanguage, openDateFormat } from './router.mjs'
 import { render } from './render.mjs'
 import { $ } from './components/format.mjs'
 import { editCapital, editRevaluation } from './views/capital.mjs'
@@ -68,9 +68,9 @@ document.addEventListener('click',async e=>{
 })
 document.addEventListener('change',async e=>{
   const field=e.target
-  if(field.id==='decimalSeparator'||field.id==='language'){
+  if(field.id==='decimalSeparator'||field.id==='language'||field.id==='dateFormat'){
     const lang=field.id==='language'
-    const old=lang?ui.language:decimalSeparator()
+    const old=lang?ui.language:field.id==='dateFormat'?ui.dateFormat:decimalSeparator()
     if(treeDirty()||ui.gridDirty){
       field.value=old
       toast('Сначала сохраните или отмените изменения')
@@ -79,6 +79,7 @@ document.addEventListener('change',async e=>{
     field.disabled=true
     try{
       if(lang)openLanguage(field.value)
+      else if(field.id==='dateFormat')openDateFormat(field.value)
       else await save({...dataset.data,decimalSeparator:field.value})
     }catch(error){field.value=old;toast(error.message)}
     finally{field.disabled=false}
@@ -127,23 +128,6 @@ document.addEventListener('submit',async e=>{
       }
     }catch(error){toast(error.message)}
     return
-  }
-  if(e.target.id!=='calc')return
-  const form=e.target
-  const deposit=form.elements.cash.valueAsNumber,allowSales=form.elements.mode.value==='sell'
-  if(deposit===dataset.data.portfolio.deposit&&allowSales===(dataset.data.portfolio.allowSales===true)){
-    render()
-    return
-  }
-  const next={...dataset.data,portfolio:{...dataset.data.portfolio,deposit,allowSales}}
-  for(const item of form.elements)item.disabled=true
-  $('calcState').textContent='Сохранение…'
-  try{
-    await save(next,'Параметры ребалансировки сохранены')
-  }catch(error){
-    for(const item of form.elements)item.disabled=false
-    $('calcState').textContent='Не удалось сохранить'
-    toast(error.message)
   }
 })
 

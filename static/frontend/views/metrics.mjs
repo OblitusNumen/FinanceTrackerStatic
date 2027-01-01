@@ -1,7 +1,7 @@
 import {translate} from '../locale.mjs'
 import { $, esc, num, pct, rub, signed, signedValue } from '../components/format.mjs'
 import { dataset, ui } from '../state.mjs'
-import { monthLabel, shift, today } from '../domain/periods.mjs'
+import { monthLabel, reportDate, shift, today } from '../domain/periods.mjs'
 import { sum } from '../domain/common.mjs'
 import { exponentialFit, linearFit } from '../analytics/trends.mjs'
 import { metricCatalog, metricSeries } from '../analytics/registry.mjs'
@@ -294,6 +294,7 @@ function cursorDay(origin,x){
 const plotDay=['ru','en-GB'].map(lang=>new Intl.DateTimeFormat(lang,{day:'numeric',month:'short',timeZone:'UTC'}))
 function cursorDate(origin,x){
   const date=new Date(cursorDay(origin,x)*86400000)
+  if(ui.dateFormat!=='local')return reportDate(date.toISOString().slice(0,10))
   const year=String(date.getUTCFullYear())
   return plotDay[ui.language==='en'?1:0].format(date)+(year===today.slice(0,4)?'':' '+year)
 }

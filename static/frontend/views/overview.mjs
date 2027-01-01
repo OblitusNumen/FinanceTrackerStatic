@@ -151,7 +151,7 @@ function capitalTrend(month,asOf){
   const last=rows.at(-1),delta=balances(month,end).delta
   const start=Date.parse(rows[0].date),span=Date.parse(end)-start
   const x=date=>span?100*(Date.parse(date)-start)/span:50
-  const dates=Array.from({length:span?5:1},(_,i)=>new Date(start+span*i/4).toLocaleDateString(ui.language==='en'?'en-GB':'ru',{timeZone:'UTC',day:'2-digit',month:'2-digit',year:'2-digit'}))
+  const dates=Array.from({length:span?5:1},(_,i)=>reportDate(new Date(start+span*i/4).toISOString().slice(0,10)))
   function chart(key,label,color){
     const points=rows.map(r=>({x:x(r.date),date:r.date,value:r[key]}))
     const fit=exponentialFit(points)
@@ -238,7 +238,7 @@ function overview(){
   if(ui.homeMode==='today'){
     const month=today.slice(0,7)
     const f=flow(month,today)
-    const date=new Date(today+'T12:00').toLocaleDateString(ui.language==='en'?'en-GB':'ru',{day:'numeric',month:'long',year:'numeric'})
+    const date=ui.dateFormat!=='local'?reportDate(today):new Date(today+'T12:00').toLocaleDateString(ui.language==='en'?'en-GB':'ru',{day:'numeric',month:'long',year:'numeric'})
     return bar+'<div class="todayPeriod">С начала месяца по '+date+'</div>'+dailySummary(f,today,compactTrades())
   }
   const range=overviewRange(ui.m,ui.overviewPeriod,customRange)

@@ -122,7 +122,7 @@ function quoteButton(){
 }
 function treeSummary(port){
   const {p,total}=port
-  const updated=p.updated?String(p.updated).replace('T',' ').replace(/^(\d{4})-(\d{2})-(\d{2})/,'$3.$2.$1'):''
+  const updated=p.updated?quoteCaption(p.updated):''
   return cards(['Стоимость портфеля',rub(total),port.leaves.length+' активов<br>'+(ui.refreshingQuotes?'Обновление…':esc(updated)||'Нет обновлений')+quoteButton()],
     ['Цель портфеля, ₽',treeInput('','target','Цель портфеля, ₽',p.target),'Осталось '+rub(Math.max(0,p.target-total))],
     ['Пополнение, ₽',treeInput('','deposit','Пополнение для ребалансировки, ₽',p.deposit),'Для расчёта ребалансировки'],

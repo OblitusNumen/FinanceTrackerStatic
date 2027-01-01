@@ -169,8 +169,12 @@
 .quickTrades .flatAllocation h3{font-size:14px}
 .quickTrades .flatAllocation .vizWheel{width:min(100%,210px)}
 .quickTrades .flatAllocation .flowModes button{padding:5px 9px}
+.combinedFlow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #e3ebe9}
 .quickCaption{font-weight:650;margin:12px 0 7px}
-.quickCaption small{font-weight:400}
+.quickCaption small{padding:2px 9px;border-radius:20px;background:#edf3f2;font-weight:600}
+.quickDeposit{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;width:min(100%,245px)}
+.quickDeposit strong{font-size:clamp(16px,4cqw,21px);line-height:1.2}
+.quickFit:has(.quickDeposit){gap:12px}
 .briefTrade{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto minmax(76px,.85fr);gap:8px;align-items:center;padding:8px 0;border-top:1px solid #edf1f0;font-size:13px}
 .briefTrade>span:nth-child(2) small{display:block;font-size:11px}
 .briefTrade .tradeName{display:flex;align-items:center;gap:6px;font-weight:550}

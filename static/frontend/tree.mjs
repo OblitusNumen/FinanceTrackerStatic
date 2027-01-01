@@ -18,7 +18,24 @@ const treeNode=(root,path)=>path===''?root:path.split('.').reduce((n,i)=>n.child
 const parentPath=path=>path.split('.').slice(0,-1).join('.')
 const treeList=(root,path)=>treeNode(root,path).children
 const treeDirty=()=>treeSaved!==treeRevision
+let calcTimer
+export function setRebalance(deposit,allowSales){
+  const p=dataset.data.portfolio
+  if(p.deposit!==deposit||(p.allowSales===true)!==allowSales){
+    Object.assign(p,{deposit,allowSales})
+    treeRevision++
+    clearTimeout(calcTimer)
+    calcTimer=setTimeout(persistTree,300)
+  }
+  statusTree()
+}
 function statusTree(){
+  const state=$('calcState')
+  if(state&&$('calc')?.elements.cash.validity.valid){
+    state.textContent=ui.saveError||(treeDirty()?'Сохраняем…':'Сохранено')
+    state.classList.toggle('pending',!!ui.saveError||treeDirty())
+    $('retryCalc').hidden=!ui.saveError
+  }
   if(!$('treeStatus'))return
   $('treeStatus').textContent=ui.saveError|| (treeDirty()?'Сохраняем…':'Сохранено')
   $('treeStatus').className=ui.saveError?'neg':''
@@ -31,6 +48,7 @@ function statusTree(){
   $('undoTree').disabled=!historyTree.length
 }
 async function persistTree(){
+  clearTimeout(calcTimer)
   if(savingTree)return
   savingTree=true
   ui.saveError=''

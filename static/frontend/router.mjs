@@ -1,5 +1,5 @@
 import {homeURL,readHome} from './home-options.mjs'
-import { ui, languageFrom } from './state.mjs'
+import { ui, dateFormatFrom, languageFrom } from './state.mjs'
 import { render } from './render.mjs'
 import { treeDirty } from './views/portfolio.mjs'
 import { modal } from './components/rows.mjs'
@@ -45,6 +45,12 @@ export function openLanguage(language){
   history.pushState({finance:++ui.viewIndex},'',sectionURL(ui.page))
   render()
 }
+export function openDateFormat(format){
+  if(format===ui.dateFormat)return
+  ui.dateFormat=format
+  history.pushState({finance:++ui.viewIndex},'',sectionURL(ui.page))
+  render()
+}
 function followHistory(event){
   const next=pageFromPath(location.pathname)
   const index=event.state?.finance
@@ -60,6 +66,7 @@ function followHistory(event){
   ui.dashboardRange=null
   ui.viewIndex=Number.isInteger(index)?index:0
   ui.language=languageFrom(location.search)
+  ui.dateFormat=dateFormatFrom(location.search)
   if(next===0)readHome(location.search)
   ui.page=next
   render()

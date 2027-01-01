@@ -49,8 +49,8 @@ export { amount, flow, flowRatios, summarize, types }
 export const flowIndicators=Object.entries({
   net:'Операционный поток',income:'Доходы',expense:'Расходы',
   passive:'Доходы от капитала',cost:'Расходы на капитал',capitalFlow:'Поток от капитала',
-  savings:'Норма сбережений',coverage:'Покрытие расходов капиталом'
-}).map(([id,label])=>({id,label,percent:!!flowRatios[id],read:flowRatios[id]??(f=>f[id])}))
+  totalFlow:'Суммарный денежный поток',savings:'Норма сбережений',coverage:'Покрытие расходов капиталом'
+}).map(([id,label])=>({id,label,percent:!!flowRatios[id],read:id==='totalFlow'?f=>f.net+f.capitalFlow:flowRatios[id]??(f=>f[id])}))
 export const indicators=Object.fromEntries(flowIndicators.map(item=>[item.id,item]))
 
 // Compute the total from the underlying operations, never from monthly percentages.

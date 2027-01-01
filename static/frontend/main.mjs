@@ -1,3 +1,4 @@
+import {mountDates} from './components/calendar.mjs'
 import {guide,mountGuide} from './views/guide.mjs'
 import {mountOverview,unmountOverview} from './views/home-summary.mjs'
 import {readHome} from './home-options.mjs'
@@ -34,5 +35,6 @@ storage.load().then(result=>{
   readHome(location.search)
   history.replaceState({finance:ui.viewIndex},'',sectionURL(ui.page))
   render()
+  mountDates()
   window.addEventListener('popstate',followHistory)
 }).catch(err=>$('view').textContent=err.message)

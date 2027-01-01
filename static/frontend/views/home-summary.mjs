@@ -38,6 +38,7 @@ function highlights(f,asOf){
   return `<div class="homeHighlights">
     <section class="primaryFlow">${headline('net',signed(f.net))}
       <div class="summarySplit">${amount('Доходы',rub(f.income),'homeIncome')}${amount('Расходы',rub(f.expense),'homeExpense')}</div>
+      <div class="combinedFlow"><small>${indicators.totalFlow.label}</small><b>${signed(indicators.totalFlow.read(f))}</b></div>
     </section>
     <section class="homeSavings">${headline('savings',savings.value)}
       ${meter(rate,savingsRate()/100)}<small>${note}</small>

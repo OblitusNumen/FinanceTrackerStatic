@@ -45,7 +45,7 @@ function cashflow(){
     block('capitalIncome',indicators.passive.label,indicators.passive.read,3,'blue')+
     block('capitalCosts',indicators.cost.label,indicators.cost.read,4,'muted')+
     '<tbody>'+line('capitalFlow','blue',reportChange)+
-    line('coverage','key flowKpi coverageKpi',ratioPercent)+'</tbody>'
+    line('coverage','key flowKpi coverageKpi',ratioPercent)+line('totalFlow','grand',reportChange)+'</tbody>'
   const period=all?'Всё время':ui.flowPeriod==='year'?'Год':ui.flowPeriod==='quarter'?'Квартал '+Math.ceil(+ui.m.slice(5)/3):monthName(ui.m)
   const title=ui.dashboardRange?rangeLabel():all||ui.rolling?reportDate(range.start)+' — '+reportDate(range.end):period+' · '+ui.m.slice(0,4)
   return '<div class="row periodRow">'+tabs+(all||ui.dashboardRange?'':periodSwitch())+'</div>'+flowCharts(total,months,range,series)+reportMatrix(title,heads,summary)

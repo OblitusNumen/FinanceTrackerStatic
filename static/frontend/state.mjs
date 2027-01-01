@@ -8,7 +8,12 @@ export const dataset={
 export const decimalSeparator=()=>dataset.data?.decimalSeparator==='.'?'.':','
 
 export const languageFrom=search=>new URLSearchParams(search).get('lang')==='en'?'en':'ru'
+export function dateFormatFrom(search){
+  const value=new URLSearchParams(search).get('dates')
+  return ['iso','dmy'].includes(value)?value:'local'
+}
 export const ui={
+  dateFormat:dateFormatFrom(globalThis.location?.search),
   language:languageFrom(globalThis.location?.search),
   charts: {}, foldedCharts: {}, opFilters: {},
   page: 0,

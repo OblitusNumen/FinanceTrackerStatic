@@ -74,3 +74,34 @@ button:disabled{opacity:.55;cursor:wait}
 @media(max-width:760px){
   .preferences{display:flex;margin:0 6px;padding:0 8px;border-top:0;border-left:1px solid #dfe7e4}
 }
+
+.monthBar,.dateHead,.dateFoot{display:flex;align-items:center;gap:5px}
+.monthBar[hidden]{display:none}
+.monthBar button,.dateHead button{padding:9px;display:grid;place-items:center}
+.monthBar .glyph,.dateHead .glyph{width:18px;height:18px}
+[data-step="-1"] .glyph{transform:rotate(180deg)}
+.monthBar input{width:153px;text-align:center;min-height:40px}
+input:is([type=date],[type=month]){cursor:pointer}
+input:is([type=date],[type=month])::-webkit-calendar-picker-indicator{pointer-events:none}
+@supports selector(input::-webkit-datetime-edit){
+  input[data-display-date]:not(:focus){position:relative}
+  input[data-display-date]:not(:focus)::-webkit-datetime-edit{visibility:hidden}
+  input[data-display-date]:not(:focus)::before{position:absolute;left:12px;right:30px;content:attr(data-display-date);top:50%;transform:translateY(-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+.datePicker{position:fixed;inset:auto;margin:0;padding:12px;width:min(326px,96vw);border-radius:16px;border:1px solid #d5e4de;box-shadow:0 12px 45px #132f2933}
+.datePicker::backdrop{background:#10292212}
+.datePicker button{background:transparent;color:#24423e;padding:7px 4px;font-size:14px}
+.datePicker .dateHead button{padding:8px 10px}
+.dateHead [data-months]{flex:1;font-size:16px}
+.dateGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:9px 0}
+.dateGrid.months{grid-template-columns:repeat(3,1fr)}
+.dateGrid.months button{padding:15px 3px}
+.dateGrid small{text-align:center;color:#657774;padding:4px 0}
+.dateGrid .current{outline:1px solid #39947c;outline-offset:-1px}
+.datePicker button:disabled:not([data-months]){color:#a7b3b0;cursor:default}
+.datePicker button:not(:disabled):hover{background:#e2f2eb}
+.datePicker .dateGrid button[aria-pressed=true]{color:white;background:#156553}
+.dateFoot{border-top:1px solid #e0e9e7;padding-top:7px;justify-content:space-between}
+.dateFoot button{font-size:13px;color:#116550}
+.dateFoot [data-close]{color:#666}
+.preferences select{width:108px}

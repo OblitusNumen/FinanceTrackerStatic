@@ -1,5 +1,10 @@
 // Display strings only. Dataset keys, form values and spreadsheet contents stay canonical.
 const messages=`
+Даты|Dates
+По языку|Locale
+Автосохранение|Autosave
+Суммарный денежный поток|Total cash flow
+Укажите сумму от 0 ₽ с точностью до копейки|Enter a nonnegative amount with up to two decimal places
 Финансы|Finance
 Личные финансы|Personal finance
 Капитал и инвестиции|Wealth and investments

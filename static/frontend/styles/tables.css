@@ -63,7 +63,7 @@
 #calcState{display:inline-flex;align-items:center;gap:5px;color:#37685c}
 #calcState .glyph{width:15px;height:15px}
 #calcState.pending{color:#96511f}
-#calc{display:grid;grid-template-columns:minmax(175px,280px) auto minmax(294px,1fr);align-items:end;gap:10px;margin:20px 0}
+#calc{display:grid;grid-template-columns:minmax(175px,280px) minmax(294px,1fr);align-items:end;gap:10px;margin:20px 0}
 #calc fieldset,#calc legend{border:0;min-width:0;margin:0;padding:0}
 #calc fieldset{margin-left:clamp(8px,2cqw,30px);max-width:440px}
 #calc .calcCash,#calc legend{font-weight:600;color:#405c58;font-size:13px}

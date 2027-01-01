@@ -1,6 +1,7 @@
 import {allocationRing,ringScale} from './allocation-charts.mjs'
 import {arc,dot,hint,ink,wheel} from '../components/charts.mjs'
 import { icon } from '../components/icons.mjs'
+import { setRebalance, persistTree } from '../tree.mjs'
 import { dataset } from '../state.mjs'
 import { $, esc, rub, num, pct } from '../components/format.mjs'
 import { portfolio } from '../domain/portfolio.mjs'
@@ -16,13 +17,12 @@ function compareTrades(a,b){
 function rebalanceControls({deposit,allowSales=false},plan=null){
   return `<section class="calcPanel">
     <div class="calcHeading"><h2>Параметры расчёта</h2>
-      <small id="calcState" role="status">${icon('check')} Параметры портфеля</small>
+      <div class="row"><small id="calcState" role="status">${icon('check')} Автосохранение</small><button type="button" class="light" id="retryCalc" hidden>Повторить</button></div>
     </div>
     <form id="calc">
       <label class="calcCash">Пополнение
         <span><input type="number" inputmode="decimal" step="0.01" min="0" name="cash" required value="${deposit}" aria-label="Пополнение, ₽"><b>₽</b></span>
       </label>
-      <button type="submit">${icon('refresh')} Рассчитать и сохранить</button>
       <fieldset><legend>Режим ребалансировки</legend>
         <div class="calcModes">
           <label><input type="radio" name="mode" value="buy" ${allowSales?'':'checked'}><span>Только докупка</span></label>
@@ -37,13 +37,40 @@ function rebalanceControls({deposit,allowSales=false},plan=null){
     </details><small>Пополнение общее с портфелем. Заявки не отправляются.</small></div>
   </section>`
 }
+function recalculate(form){
+  const cash=form.elements.cash
+  if(!cash.validity.valid){
+    $('calcState').textContent='Укажите сумму от 0 ₽ с точностью до копейки'
+    $('calcState').classList.add('pending')
+    return
+  }
+  const deposit=cash.valueAsNumber,allowSales=form.elements.mode.value==='sell'
+  setRebalance(deposit,allowSales)
+  const port=portfolio()
+  if(port.warnings.length||port.emptyTarget)return
+  const plan=recommend(port,deposit,allowSales)
+  const totals=form.parentElement.querySelectorAll('.calcTotals b')
+  totals[0].textContent=rub(plan.basis)
+  totals[1].textContent=rub(plan.rest)
+  const target=$('recommendations')
+  const after=target.querySelector('[data-allocation-phase="after"][aria-pressed="true"]')
+  target.innerHTML=tradeSummary(plan.positions.filter(r=>r.trade).sort(compareTrades),plan)
+  if(after)target.querySelector('[data-allocation-phase="after"]')?.click()
+}
 document.addEventListener('input',e=>{
-  const form=e.target.form
-  if(form?.id!=='calc')return
-  const p=dataset.data.portfolio
-  const changed=form.elements.cash.valueAsNumber!==p.deposit||(form.elements.mode.value==='sell')!==(p.allowSales===true)
-  $('calcState').classList.toggle('pending',changed)
-  $('calcState').innerHTML=changed?'Изменения не сохранены':icon('check')+' Параметры портфеля'
+  if(e.target.form?.id==='calc')recalculate(e.target.form)
+})
+document.addEventListener('change',e=>{
+  if(e.target.form?.id==='calc'){
+    if(e.target.name==='cash'&&!e.target.validity.valid)e.target.reportValidity()
+    persistTree()
+  }
+})
+document.addEventListener('click',e=>{
+  if(e.target.id==='retryCalc')persistTree()
+})
+document.addEventListener('submit',e=>{
+  if(e.target.id==='calc'){e.preventDefault();persistTree()}
 })
 function tradeRing(rows,label){
   const total=sum(rows,r=>Math.abs(r.trade))
@@ -147,13 +174,13 @@ function tradeDetails(trades,plan){
 }
 export function compactTrades(allowSales=dataset.data.portfolio.allowSales===true){
   const port=portfolio()
-  if(port.warnings.length||port.emptyTarget)return '<small>Проверьте целевые доли и состав портфеля.</small>'
+  if(port.warnings.length||port.emptyTarget)return `<div class="quickDeposit"><small>Пополнение</small><strong>${rub(port.p.deposit)}</strong></div><small>Проверьте целевые доли и состав портфеля.</small>`
   const plan=recommend(port,port.p.deposit,allowSales)
   const trades=plan.positions.filter(r=>r.trade).sort(compareTrades)
   const {rows,chart}=tradeDetails(trades,plan)
   const scale=Math.max(1,...rows.map(r=>Math.abs(r.targetRow.gap)))
   const running=new Map()
-  const items=rows.slice(0,5).map(r=>{
+  const items=rows.map(r=>{
     const t=r.targetRow,start=running.get(t)??-t.gap
     running.set(t,start+r.trade)
     return `<div class="briefTrade" data-trade-id="${t.id}">
@@ -165,14 +192,14 @@ export function compactTrades(allowSales=dataset.data.portfolio.allowSales===tru
     <div class="quickComparison">
       ${chart}
       <div class="quickFit">
+        <div class="quickDeposit"><small>Пополнение</small><strong>${rub(port.p.deposit)}</strong></div>
         <label class="salesSwitch"><input type="checkbox" role="switch" data-preview-sales ${allowSales?'checked':''}>С продажами</label>
         ${fitSummary(plan)}
       </div>
     </div>
     <div class="briefTable">
-      <div class="quickCaption">Рекомендуемые сделки <small>Пополнение · ${rub(port.p.deposit)}</small></div>
+      <div class="quickCaption">Рекомендуемые сделки <small>${rows.length}</small></div>
       ${items?`<div class="briefTrade briefHeader"><span>Актив</span><span>Действие</span><span>Сумма</span><span>Отклонение</span></div>${items}`:'<small>Нет рекомендуемых сделок</small>'}
-      ${rows.length>5?'<small>Показано 5 из '+rows.length+'</small>':''}
     </div></div>`
 }
 // The dashboard is a preview. Only the full calculator saves the sales mode.
@@ -221,7 +248,7 @@ function rebalance(){
   const plan=recommend(port,dataset.data.portfolio.deposit,dataset.data.portfolio.allowSales===true)
   const trades=plan.positions.filter(r=>r.trade).sort(compareTrades)
   return rebalanceControls(dataset.data.portfolio,plan)+
-    section('Рекомендуемые сделки',tradeSummary(trades,plan))
+    section('Рекомендуемые сделки','<div id="recommendations">'+tradeSummary(trades,plan)+'</div>')
 }
 
 export { compareTrades, rebalance, rebalanceControls }

@@ -1,4 +1,5 @@
 import { catalogs, hasMarketQuote, quotePaths, quoteSource } from '../components/quotes.mjs'
+import { reportDate } from '../domain/periods.mjs'
 import { request } from '../storage/api.mjs'
 import { dataset, ui } from '../state.mjs'
 import { analyzePortfolio, isDerivative } from '../domain/rebalance.mjs'
@@ -50,7 +51,7 @@ async function refresh(){
       for(const x of rows){
         const q=quotes[x.ticker]
         if(!q||(!isDerivative(kind)&&q.lot!==x.lot)){skipped.push(x.ticker);continue}
-        if(q.rateDate)rateWarning='Курс ЦБ на '+q.rateDate.split('-').reverse().join('.')+'. '
+        if(q.rateDate)rateWarning='Курс ЦБ на '+reportDate(q.rateDate)+'. '
         x.price=q.price
         if(isDerivative(kind)){
           x.step=q.step
