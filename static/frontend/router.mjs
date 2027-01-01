@@ -40,8 +40,8 @@ export function openHomeMode(mode){
   window.scrollTo(0,0)
 }
 export function openLanguage(language){
-  if(language===ui.language)return
-  ui.language=language
+  if(language===ui.languageMode)return
+  ui.languageMode=language
   history.pushState({finance:++ui.viewIndex},'',sectionURL(ui.page))
   render()
 }
@@ -65,7 +65,7 @@ function followHistory(event){
   ui.gridDirty=false
   ui.dashboardRange=null
   ui.viewIndex=Number.isInteger(index)?index:0
-  ui.language=languageFrom(location.search)
+  ui.languageMode=languageFrom(location.search)
   ui.dateFormat=dateFormatFrom(location.search)
   if(next===0)readHome(location.search)
   ui.page=next

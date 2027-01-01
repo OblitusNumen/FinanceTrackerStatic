@@ -28,12 +28,23 @@ function overviewRange(month,mode,custom,until=today,sliding=ui.rolling){
   const start=first+'-01'
   return {start,end:start<=until&&last>until?until:last}
 }
-const reportDate=d=>ui.dateFormat==='iso'?d:d.split('-').reverse().join('.')
+const systemDay=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'UTC'})
+const systemMonth=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'long',timeZone:'UTC'})
+function reportDate(d){
+  if(ui.dateFormat==='iso')return d
+  if(ui.dateFormat==='system'){
+    const month=d.length===7
+    const date=new Date((month?d+'-01':d)+'T00:00:00Z')
+    if(Number.isFinite(+date))return (month?systemMonth:systemDay).format(date)
+    return d
+  }
+  return d.split('-').reverse().join('.')
+}
 const formatter=options=>Object.fromEntries(['ru','en'].map(lang=>[lang,new Intl.DateTimeFormat(lang==='en'?'en-GB':'ru',options)]))
 const monthFormatter=formatter({month:'short'})
 function monthLabel(key){
   if(ui.dateFormat==='iso'||key==='—')return key
-  if(ui.dateFormat==='dmy')return reportDate(key)
+  if(ui.dateFormat!=='local')return reportDate(key)
   return monthFormatter[ui.language].format(new Date(key+'-01T12:00'))+' '+key.slice(0,4)
 }
 
@@ -47,3 +58,23 @@ function operationDate(date){
   return day+(year===today.slice(0,4)?'':' '+year)
 }
 export { operationDate }
+
+// Dates entered in forms always cross the storage boundary in ISO order.
+export function parseDateInput(raw,monthOnly=false,format=ui.dateFormat){
+  const text=raw.trim()
+  if(!text)return ''
+  let parts=text.split(/[.\s/\-]+/)
+  if(parts.length===1&&/^\d+$/.test(text)&&text.length===(monthOnly?6:8)){
+    const pattern=format==='iso'?/^(\d{4})(\d{2})(\d{2})?$/:monthOnly?/^(\d{2})(\d{4})$/:/^(\d{2})(\d{2})(\d{4})$/
+    parts=text.match(pattern).slice(1).filter(Boolean)
+  }
+  if(parts.length!==(monthOnly?2:3))return null
+  if(parts.at(-1).length===4)parts.reverse()
+  const [year,month,day='1']=parts
+  if(!/^\d{4}$/.test(year)||+year<1000||!/^\d{1,2}$/.test(month)||!/^\d{1,2}$/.test(day))return null
+  const key=year+'-'+month.padStart(2,'0')
+  const iso=key+'-'+day.padStart(2,'0')
+  const date=new Date(iso+'T00:00:00Z')
+  if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==iso)return null
+  return monthOnly?key:iso
+}

@@ -1,3 +1,4 @@
+import {parseDateInput} from '../domain/periods.mjs'
 // The grid is a draft. Only the selected JSON section is replaced on save.
 const gridSections={
   operations:'Операции',transfers:'Переводы по вкладам и инвестициям',categories:'Категории операций',plans:'План бюджета',
@@ -81,14 +82,13 @@ function gridNumber(value){
   return +text
 }
 function gridDate(value,month=false){
-  let text=value.trim()
-  const ru=text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/)
-  if(ru)text=ru[3]+'-'+ru[2].padStart(2,'0')+'-'+ru[1].padStart(2,'0')
-  if(month&&text.endsWith('-01')&&text.length===10)text=text.slice(0,7)
-  const day=month?text+'-01':text
-  const d=new Date(day+'T00:00:00Z')
-  if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==day)throw Error(month?'Нужен месяц ГГГГ-ММ':'Нужна дата ГГГГ-ММ-ДД')
-  return text
+  const text=parseDateInput(value,month)
+  if(text)return text
+  if(month){
+    const first=parseDateInput(value)
+    if(first?.endsWith('-01'))return first.slice(0,7)
+  }
+  throw Error(month?'Нужен месяц ГГГГ-ММ':'Нужна дата ГГГГ-ММ-ДД')
 }
 function readGrid(grid,source,options={}){
   const {key,headers,rows,originals}=grid

@@ -3,7 +3,7 @@ export function localizedPath(path){
   if(ui.dateFormat!=='local')path+=(path.includes('?')?'&':'?')+'dates='+ui.dateFormat
   const [route,query]=path.split('?')
   const params=new URLSearchParams(query)
-  params.set('lang',ui.language)
+  params.set('lang',ui.languageMode)
   if(route!=='/')params.set('page',route.slice(1))
   return './?'+params
 }

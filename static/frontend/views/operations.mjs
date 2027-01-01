@@ -1,6 +1,6 @@
 import { dataset, ui } from '../state.mjs'
 import { table, tableRows } from '../components/layout.mjs'
-import { reportDate, today } from '../domain/periods.mjs'
+import { monthLabel, reportDate, today } from '../domain/periods.mjs'
 import { showingTransfers } from '../routes.mjs'
 import { icon } from '../components/icons.mjs'
 import { liquidityAt } from '../domain/capital.mjs'
@@ -98,7 +98,7 @@ function filteredOps(){
   const source=ui.allOps?dataset.data.operations:ui.dashboardRange?rangeOps():flow(ui.m).ops
   const query=ui.opQuery.trim().toLowerCase()
   const matches=filterRows(source,ui.opFilters,query)
-  return '<small class="opCount">Операций · '+matches.length+(ui.allOps?'':' · '+(ui.dashboardRange?rangeLabel():ui.m))+'</small>'+transactions(matches)
+  return '<small class="opCount">Операций · '+matches.length+(ui.allOps?'':' · '+(ui.dashboardRange?rangeLabel():monthLabel(ui.m)))+'</small>'+transactions(matches)
 }
 function transferJournal(){
   const estimate=liquidityAt()

@@ -21,11 +21,11 @@ function render(){
   document.documentElement.lang=ui.language
   document.querySelector('nav').insertAdjacentHTML('beforeend',`<div class="preferences">
     <label>Числа<select id="decimalSeparator"><option value=",">1 234,56</option><option value=".">1,234.56</option></select></label>
-    <label>Даты<select id="dateFormat"><option value="local">По языку</option><option value="iso">2027-01-31</option><option value="dmy">31.01.2027</option></select></label>
-    <label>Язык<select id="language"><option value="ru">Русский</option><option value="en">English</option></select></label>
+    <label>Даты<select id="dateFormat"><option value="local">По языку</option><option value="system">Системный</option><option value="iso">2027-01-31</option><option value="dmy">31.01.2027</option></select></label>
+    <label>Язык<select id="language"><option value="ru">Русский</option><option value="en">English</option><option value="system">${ui.language==='en'?'System':'Системный'}</option></select></label>
   </div>`)
   $('decimalSeparator').value=decimalSeparator()
-  $('language').value=ui.language
+  $('language').value=ui.languageMode
   $('dateFormat').value=ui.dateFormat
   $('view').dataset.page=ui.page
   $('view').innerHTML=pages[ui.page].html()

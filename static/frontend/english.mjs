@@ -2,6 +2,8 @@
 const messages=`
 Даты|Dates
 По языку|Locale
+Системный|System
+Открыть календарь|Open calendar
 Автосохранение|Autosave
 Суммарный денежный поток|Total cash flow
 Укажите сумму от 0 ₽ с точностью до копейки|Enter a nonnegative amount with up to two decimal places

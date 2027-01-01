@@ -37,7 +37,7 @@ th .reportSort,.treeTable th .reportSort{font:inherit;background:transparent;col
 #matches #moreAssets{justify-content:center;background:#e6f3ef;color:#185d50}
 .optionFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}
 .optionFilters>*{min-width:0;padding:8px}
-@media(max-width:540px){.optionFilters{grid-template-columns:1fr 1fr}.optionFilters input[type=date]{grid-column:span 2}}
+@media(max-width:540px){.optionFilters{grid-template-columns:1fr 1fr}.optionFilters .dateControl{grid-column:span 2}}
 .glyph{width:16px;height:16px;vertical-align:-3px;pointer-events:none;flex:none}
 .reportSort .glyph,.sortColumn .glyph{width:13px;height:13px}
 .donut{position:relative;width:198px;height:198px;display:grid;place-items:center;margin:auto auto 10px}

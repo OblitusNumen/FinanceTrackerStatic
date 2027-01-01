@@ -70,7 +70,7 @@ document.addEventListener('change',async e=>{
   const field=e.target
   if(field.id==='decimalSeparator'||field.id==='language'||field.id==='dateFormat'){
     const lang=field.id==='language'
-    const old=lang?ui.language:field.id==='dateFormat'?ui.dateFormat:decimalSeparator()
+    const old=lang?ui.languageMode:field.id==='dateFormat'?ui.dateFormat:decimalSeparator()
     if(treeDirty()||ui.gridDirty){
       field.value=old
       toast('Сначала сохраните или отмените изменения')

@@ -418,7 +418,13 @@ document.addEventListener('submit',e=>{
   if(e.target.id!=='plotPeriod')return
   e.preventDefault()
   const a=$('plotFrom'),b=$('plotTo')
-  if(a.value>b.value){b.min=a.value;b.reportValidity();return}
+  if(a.value>b.value){
+    b.min=a.value
+    const input=b.parentElement.querySelector('input[type=text]')||b
+    if(input!==b)input.setCustomValidity(translate('Дата начала должна быть не позже даты окончания.'))
+    input.reportValidity()
+    return
+  }
   ui.metricWindow=-1
   viewport=customPeriod(metricRows,a.value,b.value)
   e.target.hidden=true

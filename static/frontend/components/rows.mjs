@@ -1,3 +1,4 @@
+import {attachDate} from './calendar.mjs'
 import { icon } from './icons.mjs'
 import { $, esc, num, operationDate, rub } from './format.mjs'
 import { changeTree, folded, treeList, treeNode } from '../tree.mjs'
@@ -211,6 +212,7 @@ function openRow(kind,id,remove,path=""){
     (isAsset(kind)?'<p>Остальные доли не изменятся.</p>':''):
     isAsset(kind)?picker(kind,original):'<div class="fields">'+formFields(kind,id,original)+'</div>'
   modal.innerHTML=`<form id="rowForm"><h2>${head}</h2>${content}<div id="problem" role="alert"></div><footer><button type="button" class="light" id="cancel">Отмена</button><button id="commit" class="${remove?'red':''}">${remove?'Удалить':'Сохранить'}</button></footer></form>`
+  modal.querySelectorAll('input[type=date],input[type=month]').forEach(field=>attachDate(field))
   modal.showModal()
   if(isAsset(kind)&&!remove)setMode(original.ticker||(id===undefined&&kind!=='custom')?'market':original.manual!=null||(id!==undefined&&original.lot==null)?'manual':'custom')
 }
@@ -370,7 +372,7 @@ document.addEventListener('click',e=>{
     form.dataset.original=id||''
     form.elements.date.value=id||(today.startsWith(ui.m)?today:ui.m+'-01')
     form.querySelector('button').textContent=id?'Изменить дату':'Добавить снимок'
-    form.elements.date.focus()
+    attachDate(form.elements.date).focus()
     return
   }
   if(edit||remove)openRow(edit||remove,id,!!remove)

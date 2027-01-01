@@ -115,7 +115,7 @@ main:has(#view[data-page="9"]) .top{display:none}
  #plotBar>div:first-child{grid-row:2;grid-column:1/-1;justify-content:center}
  #plotActions{grid-column:2;grid-row:1}
  #plotFits{grid-column:3;grid-row:1}
- #plotPeriod input{width:46%}
+ #plotPeriod .dateControl{width:46%}
 
 }
 #metricSurface.mouseFocus:focus{outline:none}

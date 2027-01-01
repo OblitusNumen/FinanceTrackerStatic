@@ -76,13 +76,20 @@ button:disabled{opacity:.55;cursor:wait}
 .monthBar button,.dateHead button{padding:9px;display:grid;place-items:center}
 .monthBar .glyph,.dateHead .glyph{width:18px;height:18px}
 [data-step="-1"] .glyph{transform:rotate(180deg)}
-.monthBar input{width:153px;text-align:center;min-height:40px}
-input:is([type=date],[type=month]){cursor:pointer}
-input:is([type=date],[type=month])::-webkit-calendar-picker-indicator{pointer-events:none}
-@supports selector(input::-webkit-datetime-edit){
-  input[data-display-date]:not(:focus){position:relative}
-  input[data-display-date]:not(:focus)::-webkit-datetime-edit{visibility:hidden}
-  input[data-display-date]:not(:focus)::before{position:absolute;left:12px;right:30px;content:attr(data-display-date);top:50%;transform:translateY(-50%);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dateControl{display:inline-flex;align-items:center;position:relative;max-width:100%;width:162px;min-width:0;vertical-align:middle}
+.fields .dateControl,.optionFilters .dateControl{width:100%}
+.dateControl input[type=hidden]{display:none!important}
+.dateControl input[type=text]{min-width:0;width:100%;padding-right:36px!important;font-variant-numeric:tabular-nums}
+.dateControl input:user-invalid{outline:2px solid #b64238;outline-offset:-1px}
+.dateControl button[aria-label]{position:absolute;right:2px;top:50%;transform:translateY(-50%);padding:7px;display:grid;place-items:center;background:transparent;color:#246858}
+.dateControl .glyph{width:17px;height:17px}
+.monthBar .dateControl{width:140px}
+.monthBar input{min-height:40px}
+.monthBar input[type=month]{width:170px}
+.preferences #dateFormat,.preferences #language{width:118px}
+.monthBar .dateControl .glyph{transform:none}
+@media(max-width:540px){
+  .fields label:has(.dateControl){grid-column:1/-1}
 }
 .datePicker{position:fixed;inset:auto;margin:0;padding:12px;width:min(326px,96vw);border-radius:16px;border:1px solid #d5e4de;box-shadow:0 12px 45px #132f2933}
 .datePicker::backdrop{background:#10292212}
