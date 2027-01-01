@@ -105,11 +105,12 @@ button.targetEntry:hover{background:#edf6f3;box-shadow:none}
 .sunSide .targetLabels{padding-inline:40px}
 .targetLabels{position:sticky;top:0;z-index:1;background:white}
 .sunCrumbs [aria-current]{font-weight:700}
-@container(max-width:405px){
-  .targetEntry{grid-template-columns:minmax(0,1fr) 60px 60px;padding:10px 0;gap:4px;font-size:12px}
-  .targetEntry small{grid-column:1/-1;text-align:left;color:#627476;padding-left:17px}
-  .targetLabels small{display:none}
-}
+.portfolioLegend .sunRows{overscroll-behavior-x:contain}
+.portfolioLegend :is(.targetLabels,.legendLine){min-width:415px}
+.sunSide .portfolioLegend :is(.targetLabels,.legendLine){min-width:485px}
+.portfolioLegend .targetEntry{grid-template-columns:minmax(0,1fr) 115px 65px 65px;overflow-wrap:normal}
+.portfolioLegend .targetEntry small{white-space:nowrap}
+.portfolioLegend .targetEntry>span:first-child{overflow-wrap:break-word;min-width:0}
 
 .sunFigure{min-width:0;container-type:inline-size}
 #sunView .sunHead{border:0}
@@ -144,12 +145,6 @@ button.targetEntry:hover{background:#edf6f3;box-shadow:none}
 }
 @media(max-width:760px){
   #manualRows .manualTable td:first-child{width:auto;max-width:none;position:static;border-right:none;box-shadow:none}
-}
-
-@container(max-width:435px){
-  .sunSide .targetEntry{grid-template-columns:minmax(0,1fr) 56px 56px;gap:4px;padding-block:9px;font-size:12px}
-  .sunSide .targetEntry small{grid-row:2;grid-column:1/-1;text-align:left;color:#627476;padding-left:17px}
-  .sunSide .targetLabels small{display:none}
 }
 
 .vizStacks button[aria-pressed=true]{background:#e2f2eb;box-shadow:inset 0 0 0 1px #74af9a}

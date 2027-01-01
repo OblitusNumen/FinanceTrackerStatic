@@ -53,8 +53,10 @@ function recalculate(form){
   totals[0].textContent=rub(plan.basis)
   totals[1].textContent=rub(plan.rest)
   const target=$('recommendations')
+  const left=target.querySelector('.scroll')?.scrollLeft
   const after=target.querySelector('[data-allocation-phase="after"][aria-pressed="true"]')
   target.innerHTML=tradeSummary(plan.positions.filter(r=>r.trade).sort(compareTrades),plan)
+  if(left&&target.querySelector('.scroll'))target.querySelector('.scroll').scrollLeft=left
   if(after)target.querySelector('[data-allocation-phase="after"]')?.click()
 }
 document.addEventListener('input',e=>{
@@ -208,7 +210,9 @@ document.addEventListener('change',e=>{
   const panel=e.target.closest('.todayTrades')
   const after=panel.querySelector('[data-allocation-phase="after"][aria-pressed="true"]')
   const focused=document.activeElement===e.target
+  const left=panel.querySelector('.briefTable').scrollLeft
   panel.querySelector('.quickTrades').outerHTML=compactTrades(e.target.checked)
+  panel.querySelector('.briefTable').scrollLeft=left
   if(after)panel.querySelector('[data-allocation-phase="after"]')?.click()
   if(focused)panel.querySelector('[data-preview-sales]')?.focus({preventScroll:true})
 })

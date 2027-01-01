@@ -17,6 +17,6 @@ function captureListPosition(selectors=viewScrollers){
     if(window.scrollY!==y)window.scrollTo(0,y)
   }
 }
-const viewScrollers='nav,.matrixScroll,#treeScroll,#gridArea,#tsv,#raw,#view .scroll,.flowScroll,.sunRows'
+const viewScrollers='nav,.matrixScroll,#treeScroll,#gridArea,#tsv,#raw,#view .scroll,.flowScroll,.sunRows,.briefTable,#activityRows'
 
 export { captureListPosition }

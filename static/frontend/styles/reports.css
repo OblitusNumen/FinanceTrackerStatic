@@ -47,16 +47,21 @@
 .matrix button[data-block]{display:flex;align-items:center;gap:6px;padding:0;text-align:left;background:none;color:inherit;font:inherit;white-space:normal;overflow-wrap:anywhere}
 .matrix button[data-block]:hover{box-shadow:none;text-decoration:underline}
 .matrix button[aria-expanded=true] svg{transform:rotate(90deg)}
-@media(max-width:760px){
-.matrixPanel{--label:155px;--column:122px}
-.matrix tr>*{padding:8px;font-size:12px}
-.matrix .component th{padding-left:18px}
-.matrixBar{padding:12px}
-.matrixBar h2{font-size:15px}
+.matrixPanel{container-type:inline-size}
+@container(max-width:620px){
+  .matrix{--label:175px}
+  .matrix tr>.pinnedValue{position:static;box-shadow:none}
+  .matrixBar{padding:12px}
+  .matrixBar h2{font-size:15px}
 }
-@media(max-width:520px){
-.matrixPanel{--label:115px;--column:104px}
-.matrix tr>*{padding:7px 5px;font-size:11px}
+@container(max-width:430px){
+  .matrix{--label:154px}
+  .matrix tr>:first-child{padding-inline:9px}
+  .matrix .component th{padding-left:20px}
+  .matrix .budgetSummaryRows th{padding-left:30px}
+}
+@container(max-width:300px){
+  .matrix tr>:first-child{position:relative;left:auto;box-shadow:none}
 }
 .matrixScroll{position:relative}
 .matrix thead{position:relative;z-index:5}

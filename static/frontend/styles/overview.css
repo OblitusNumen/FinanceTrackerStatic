@@ -139,10 +139,10 @@
 .todayGoals .summarySplit{border-top:1px solid #e6eeed;padding-top:10px;margin-top:12px}
 .todayGoals .purchaseList li:last-child{border:none}
 .todayActivity{display:flex;flex-direction:column}
-#activityRows{--rowHeight:54px;flex:1;contain:size;min-height:calc(3 * var(--rowHeight))}
-.activityRow{display:grid;grid-template-columns:25% 28% minmax(0,1fr);align-items:center;gap:10px;height:var(--rowHeight);border-top:1px solid #eaf0ef;font-size:13px}
+#activityRows{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;--rowHeight:54px;flex:1;contain:size;min-height:calc(3 * var(--rowHeight))}
+.activityRow{display:grid;min-width:430px;grid-template-columns:minmax(116px,25%) minmax(109px,28%) minmax(0,1fr);align-items:center;gap:10px;height:var(--rowHeight);border-top:1px solid #eaf0ef;font-size:13px}
 .activityRow time{font-size:12px;color:#516964}
-.activityRow b{text-align:right;margin-right:6px}
+.activityRow b{white-space:nowrap;text-align:right;margin-right:6px}
 .activityRow>span,.activityRow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .activityRow small{font-size:12px}
 .todayTrades{container-type:inline-size}
@@ -202,11 +202,6 @@
   .budgetFocus{grid-template-columns:1fr;gap:4px}
   .budgetFocus .vizWheel{width:190px}
   .budgetFocus .homeLine,.budgetFoot .homeLine{width:100%}
-  .activityRow{grid-template-columns:1fr auto;gap:0 8px;--rowHeight:65px}
-  #activityRows{--rowHeight:65px}
-  .activityRow b{margin:0}
-  .activityRow>span{grid-column:1/-1}
-  .activityRow small{display:inline;margin-left:8px}
 }
 .contributionScale b span{position:absolute;bottom:100%;left:-1px;transform:translateX(-50%);font-size:11px;color:#294742}
 .contributionScale:has(b span){margin-top:24px}

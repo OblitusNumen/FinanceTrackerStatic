@@ -6,6 +6,13 @@
 main{max-width:1750px;padding:30px clamp(18px,3vw,54px)}
 .cards{grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr))}
 article strong{font-size:clamp(19px,1.65vw,28px)}
+.scroll{container-type:inline-size}
+@container(max-width:700px){
+  .scroll table:not(.matrix) tr>:first-child{left:auto;box-shadow:none;overflow-wrap:normal}
+  .scroll table tr>:last-child{right:auto;box-shadow:none}
+  .scroll table tr>td:first-child{white-space:nowrap}
+  .scroll .description{min-width:190px}
+}
 .scroll{scrollbar-width:thin;scrollbar-color:#b4ccc5 transparent;isolation:isolate}
 table{border-collapse:separate;border-spacing:0}
 td,th{padding:11px 12px}
@@ -52,10 +59,7 @@ button:disabled{opacity:.55;cursor:wait}
   main{padding:14px}td,th{padding:9px 8px}article strong{font-size:clamp(14px,4.2vw,20px)}
   .fields{gap:10px}#rowForm{padding:18px 16px 0}
   .fields input,.fields select{padding:8px;font-size:14px}
-  .scroll td:first-child,.scroll th:first-child{min-width:90px;max-width:134px}
   .scroll,.briefTable,#treeScroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
-  .scroll table:has(.actions) td:has(.actions),.scroll table:has(.actions) th:last-child:empty{position:static;box-shadow:none}
-  .scroll .description{min-width:155px}
   .scroll:has(.actions),.recentOps .scroll{max-height:none}
 }
 

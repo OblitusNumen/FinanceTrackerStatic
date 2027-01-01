@@ -16,10 +16,16 @@
 .treeTable .treeOps button{font-size:17px;width:26px;padding:3px}
 .treeTable .treeOps{position:sticky;right:0;background:#fff;box-shadow:-1px 0 #e7eceb}
 .treeTable .toggle{font-size:19px;width:22px;padding:0;flex-shrink:0}
-#treeScroll{overflow:auto;max-height:68vh;isolation:isolate;margin:0 -4px 12px;scroll-padding:65px 92px 20px 218px}
+#treeScroll{overflow:auto;container-type:inline-size;max-height:68vh;isolation:isolate;margin:0 -4px 12px;scroll-padding:65px 92px 20px 218px}
 .treeTable th,.treeTable td{padding:8px 6px;font-size:12px}
 .treeTable th{font-weight:550;line-height:1.35}
-.treeTable td:first-child,.treeTable th:first-child{min-width:212px;width:22%;text-align:left}
+.treeTable td:first-child,.treeTable th:first-child{min-width:255px;width:22%;text-align:left}
+.pinnedTable:has(#treeScroll){container-type:inline-size}
+@container(max-width:720px){
+  #treeScroll{scroll-padding:55px 8px 18px}
+  .treeTable td:first-child{position:relative}
+  .treeTable th:first-child,.treeTable .treeOps,.treeTable th:last-child:empty{position:static;box-shadow:none}
+}
 .treeTable tr.branch td{color:#193535;font-weight:650}
 .treeTable tbody tr.leaf td{background:white}
 .treeTable tbody tr.branch td{background:hsl(var(--fill-hue) 34% 90%)}
@@ -51,9 +57,7 @@
   #treeSummary .cards{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  #treeScroll{max-height:none;scroll-padding:55px 8px 18px}
-  .treeTable td:first-child{position:relative;--indent:calc(min(var(--level),6)*9px)}
-  .treeTable th:first-child,.treeTable .treeOps,.treeTable th:last-child:empty{position:static;box-shadow:none}
+  #treeScroll{max-height:none}
   .treePanel{padding:12px}
   .treeBar h2{width:100%}
   .treeBar button{padding:8px}

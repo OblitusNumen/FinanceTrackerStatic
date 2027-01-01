@@ -29,9 +29,7 @@ function reportTable(id,headers,list,keys,cells,renderRows){
   const ordered=list.map((item,index)=>({item,index,values:keys(item)}))
   const order=reportOrder.get(id)
   if(order)ordered.sort((a,b)=>reportCompare(a.values[order.index],b.values[order.index],order.dir))
-  const controls='<div class="mobileSort"><label>Сортировка <select data-mobile-sort="'+id+'"><option value="">Исходный порядок</option>'+
-    headers.map((h,i)=>h?[-1,1].map(d=>'<option value="'+i+','+d+'" '+(order?.index===i&&order.dir===d?'selected':'')+'>'+h+(d===1?' по возрастанию':' по убыванию')+'</option>').join(''):'').join('')+'</select></label></div>'
-  return controls+(renderRows?renderRows(headers,ordered,cells):table(headers,ordered.map(r=>cells(r.item,r.index)),id))
+  return renderRows?renderRows(headers,ordered,cells):table(headers,ordered.map(r=>cells(r.item,r.index)),id)
 }
 function orderTree(port){
   const sort=reportOrder.get('tree')
@@ -65,15 +63,6 @@ export function bindSorting(drawTree,redrawManualQuotes){
       render()
       restore()
     }
-  })
-  document.addEventListener('change',e=>{
-    const id=e.target.dataset.mobileSort
-    if(!id)return
-    const [index,dir]=e.target.value.split(',').map(Number)
-    if(dir)reportOrder.set(id,{index,dir})
-    else reportOrder.delete(id)
-    if(id==='manual')return redrawManualQuotes()
-    render()
   })
 }
 

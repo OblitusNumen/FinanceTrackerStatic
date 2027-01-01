@@ -68,7 +68,7 @@
 #purchaseForm #problem:empty{margin:0;height:16px}
 #purchaseForm footer{z-index:1}
 #purchaseForm #commit:disabled{opacity:.5;cursor:default}
-@media(max-width:520px){#purchaseForm{padding:18px 15px 0}#purchaseForm .fields{grid-template-columns:1fr}#purchaseForm footer button{padding:9px;font-size:13px}.goalActions{flex-wrap:wrap}}
+@media(max-width:520px){#purchaseForm{padding:18px 15px 0}#purchaseForm .fields{grid-template-columns:1fr}#purchaseForm footer button{padding:9px;font-size:13px}}
 .matrix .budgetUsed th{padding-left:34px}
 .matrix .budgetTotalUse{display:block;color:inherit;font-weight:500;font-size:11px}
 .budgetCardUse{display:block;font-weight:600;margin-bottom:3px}
@@ -87,10 +87,6 @@
 .manualTable tbody tr:is(:hover,:focus-within) td{background:#edf6f3}
 .manualTable tfoot td{background:#e4efed;font-weight:700}
 .manualTable tfoot td:last-child{text-align:right}
-@media(max-width:760px){
-  .scroll table:has(.goalName) td:has(.goalActions){position:static}
-  .scroll .goalActions{flex-wrap:nowrap}
-}
 .overviewFlow{container-type:inline-size}
 .overviewFlow .overviewBand:first-child>div:nth-child(4){background:#faf4e5;color:#644b19}
 .overviewFlow .overviewBand:nth-child(2)>div:nth-child(4){--surface:#edf5fa;--text:#24516a;--accent:#247ba3}
@@ -140,13 +136,12 @@ header{margin-bottom:20px}
 .goalName{display:inline-flex;align-items:center;gap:8px}
 .goalName .glyph{display:block;color:var(--goal-ink,#147454);width:18px;height:18px;margin:0}
 .goalMonthPlan{display:block;white-space:nowrap;font-size:12px;margin-top:3px}
-@media(min-width:901px){
-  #view table:has(.goalName) :is(td,th){padding-inline:7px}
-  #view table:has(.goalName) td:first-child{min-width:148px}
-  #view table:has(.goalName) .reportSort{white-space:normal;line-height:1.25}
-  #view table:has(.goalName) td:has(.goalActions){position:static}
-  #view table:has(.goalName) [data-goal-state]{display:block;max-width:118px;white-space:normal}
-}
+#view table:has(.goalName) :is(td,th){padding-inline:10px}
+#view table:has(.goalName) tr>:first-child{min-width:165px;max-width:280px;white-space:normal;overflow-wrap:normal}
+#view table:has(.goalName) td:has(.goalActions){position:static}
+#view table:has(.goalName) .goalActions{white-space:nowrap;flex-wrap:nowrap}
+#view table:has(.goalName) .goalName{overflow-wrap:break-word}
+#view table:has(.goalName) .goalName>span{flex:none}
 
 .budgetCardUse .budgetValue{display:inline-block;padding:2px 6px;border-radius:5px}
 .budgetJump{float:right;padding:6px 12px;font-size:13px}
@@ -155,3 +150,13 @@ header{margin-bottom:20px}
 #view[data-page="4"] article:has(#fundRate){border-color:#9bc9bc}
 #view #fundRate{background:#f1faf6;border:1px solid #a2cec1;padding:4px 8px;border-radius:7px}
 #view #fundRate:focus{background:white;outline:2px solid #408874}
+@container(max-width:300px){
+  #view table:has(.goalName) td:has(.goalActions){padding-inline:3px}
+  .goalActions{gap:5px}
+  .goalActions>button{padding-inline:7px}
+}
+@container(min-width:950px){
+  #view table:has(.goalName) :is(td,th){padding-inline:7px}
+  #view table:has(.goalName) .reportSort{white-space:normal;line-height:1.25}
+  #view table:has(.goalName) [data-goal-state]{display:block;max-width:118px;white-space:normal}
+}

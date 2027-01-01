@@ -1,21 +1,18 @@
 /* Rebalancing uses the page's scroll and keeps each table within its section. */
 #view[data-page="7"] section:not(.calcPanel){container-type:inline-size}
-#view[data-page="7"] .scroll{max-height:none;overflow:visible}
-#view[data-page="7"] table{table-layout:fixed;white-space:normal;font-size:13px}
-#view[data-page="7"] :is(td,th){padding:9px 6px;overflow-wrap:anywhere;min-width:0;max-width:none}
-#view[data-page="7"] th:first-child{width:24%}
-#view[data-page="7"] th{position:sticky;top:0;z-index:4}
+#view[data-page="7"] .scroll{max-height:none;overflow-x:auto;overscroll-behavior-x:contain}
+#view[data-page="7"] table{min-width:930px;font-size:13px}
+@container(min-width:1020px){
+  #view[data-page="7"] .scroll{overflow:visible}
+  #view[data-page="7"] table{table-layout:fixed}
+  #view[data-page="7"] th:first-child{width:23%}
+  #view[data-page="7"] table :is(th,td){white-space:normal;overflow-wrap:anywhere}
+}
+#view[data-page="7"] :is(td,th){padding:9px 10px;white-space:nowrap;overflow-wrap:normal}
+#view[data-page="7"] :is(td,th):first-child{min-width:200px;max-width:320px;white-space:normal;left:auto;box-shadow:none}
+#view[data-page="7"] :is(td,th):nth-child(2){min-width:130px}
 #view[data-page="7"] td{position:static;box-shadow:none}
 .treeTable tbody tr:hover td{filter:brightness(.97)}
-@container(max-width:950px){
-  #view[data-page="7"] table{font-size:12px}
-  #view[data-page="7"] :is(td,th){padding:7px 4px}
-}
-@container(max-width:805px){
-  #view[data-page="7"] .scroll{overflow-x:auto;overscroll-behavior-x:contain}
-  #view[data-page="7"] table{min-width:806px}
-  #view[data-page="7"] :is(td,th){overflow-wrap:normal}
-}
 
 .recentOps .scroll{max-height:none}
 :is(.recentOps,#rows) th:nth-child(3){text-align:left}

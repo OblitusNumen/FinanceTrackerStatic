@@ -87,7 +87,8 @@ function alignMatrix(area,jump){
     const match=dates.find(d=>d.dataset.snapshot.startsWith(ui.m))
     if(match&&match!==dates[0]&&!match.closest('th').classList.contains('pinnedValue')){
       const cell=match.closest('th')
-      area.scrollLeft=cell.offsetLeft-head.rows[0].cells[0].offsetWidth-head.rows[0].cells[1].offsetWidth
+      const pinnedWidth=Array.from(head.rows[0].cells).reduce((sum,th)=>sum+(getComputedStyle(th).position==='sticky'?th.offsetWidth:0),0)
+      area.scrollLeft=cell.offsetLeft-pinnedWidth
     }
   }
   if(rail.scrollLeft!==area.scrollLeft)rail.scrollLeft=area.scrollLeft

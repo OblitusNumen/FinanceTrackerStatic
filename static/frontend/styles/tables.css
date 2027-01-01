@@ -23,23 +23,21 @@
 .matrix .quickInput{max-width:100%;font:inherit}
 
 #rows{container-type:inline-size}
-#rows .scroll{max-height:none}
-@container(max-width:680px){
-  #rows table{min-width:625px}
-  #rows .scroll td:has(.actions),#rows .scroll th:last-child:empty{position:static;box-shadow:none}
-}
-#rows .opCount{display:block;margin:0 0 10px;color:#526465}
-@container(min-width:681px){
+#rows .scroll{max-height:none;overflow-x:auto}
+@container(min-width:850px){
   #rows .scroll{overflow:visible}
   #rows table{table-layout:fixed;white-space:normal;overflow-wrap:anywhere}
-  #rows th:first-child{width:148px}
-  #rows th:nth-child(4){width:18%}
-  #rows th:nth-child(2){width:20%}
-  #rows th:last-child{width:110px}
-  #rows .description{max-width:none;min-width:0}
-  #rows .quickAmount{white-space:normal}
-  #rows th:last-child:empty{top:0;z-index:4}
+  #rows .scroll .description{min-width:0}
 }
+#rows .opCount{display:block;margin:0 0 10px;color:#526465}
+#rows table{min-width:720px}
+#rows th:first-child{width:148px}
+#rows th:nth-child(4){width:18%}
+#rows th:nth-child(2){width:18%}
+#rows th:last-child{width:110px}
+#rows .description{min-width:195px;max-width:460px;overflow-wrap:anywhere}
+#rows :is(th,td):first-child{white-space:nowrap}
+#rows th:last-child:empty{top:0;z-index:4}
 
 .capitalTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .capitalHelp{display:block;padding:0 18px 14px}
