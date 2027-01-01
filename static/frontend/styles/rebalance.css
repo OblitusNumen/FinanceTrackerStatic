@@ -12,12 +12,9 @@
   #view[data-page="7"] :is(td,th){padding:7px 4px}
 }
 @container(max-width:805px){
-  #view[data-page="7"] :is(table,tbody){display:block}
-  #view[data-page="7"] thead{display:none}
-  #view[data-page="7"] tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(115px,45%),1fr));border:1px solid #e0e9e6;border-radius:10px;overflow:hidden;margin:8px 0}
-  #view[data-page="7"] td{border:0;text-align:left;padding:7px 9px}
-  #view[data-page="7"] td:first-child{grid-column:1/-1;font-weight:650;background-color:#f1f6f5}
-  #view[data-page="7"] td:not(:first-child)::before{content:attr(data-label);display:block;font-size:11px;color:#516562;font-weight:400}
+  #view[data-page="7"] .scroll{overflow-x:auto;overscroll-behavior-x:contain}
+  #view[data-page="7"] table{min-width:806px}
+  #view[data-page="7"] :is(td,th){overflow-wrap:normal}
 }
 
 .recentOps .scroll{max-height:none}
@@ -75,11 +72,6 @@
 .tradeHelp{margin-top:12px}
 .tradeHelp summary{font-size:13px;font-weight:600;color:#285d53}
 .tradeHelp p{margin:8px 0}
-@container(max-width:805px){
-  #view[data-page="7"] .tradeTable tr{grid-template-columns:repeat(2,minmax(0,1fr))}
-  #view[data-page="7"] .tradeTable td:nth-child(2){grid-column:1/-1;text-align:left;display:flex;align-items:center;gap:8px}
-  .tradeTable .tradeArrow{margin:0;width:min(55%,170px)}
-}
 @container(max-width:580px){
   .tradeRings{grid-template-columns:1fr 1fr;gap:6px}
   .tradeRings .fitSummary{grid-area:1/1/2/3}

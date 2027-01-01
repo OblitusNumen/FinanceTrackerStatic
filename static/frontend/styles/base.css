@@ -53,17 +53,9 @@ button:disabled{opacity:.55;cursor:wait}
   .fields{gap:10px}#rowForm{padding:18px 16px 0}
   .fields input,.fields select{padding:8px;font-size:14px}
   .scroll td:first-child,.scroll th:first-child{min-width:90px;max-width:134px}
-  :is(.scroll table:has(.actions),.recentOps table){display:block;white-space:normal}
-  :is(.scroll table:has(.actions),.recentOps table) thead{display:none}
-  :is(.scroll table:has(.actions),.recentOps table) tbody{display:grid;gap:12px}
-  :is(.scroll table:has(.actions),.recentOps table) tr{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px;border:1px solid #e6eeeb;border-radius:12px}
-  :is(.scroll table:has(.actions),.recentOps table) td{position:static;text-align:left;border:none;box-shadow:none;padding:0;min-width:0;max-width:none;overflow-wrap:anywhere}
-  :is(.scroll table:has(.actions),.recentOps table) td:before{content:attr(data-label);display:block;color:#697b79;font-size:11px}
-  :is(.scroll table:has(.actions),.recentOps table) td:first-child{font-weight:650;align-self:center}
-  .scroll table:has(.actions) td:last-child{grid-row:1;grid-column:2;justify-self:end}
-  :is(#rows,.recentOps) table td:nth-child(2){grid-row:1;grid-column:2;text-align:right}
-  #rows table td:last-child{grid-row:3;grid-column:1/-1}
-  .description{min-width:0}
+  .scroll,.briefTable,#treeScroll{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  .scroll table:has(.actions) td:has(.actions),.scroll table:has(.actions) th:last-child:empty{position:static;box-shadow:none}
+  .scroll .description{min-width:155px}
   .scroll:has(.actions),.recentOps .scroll{max-height:none}
 }
 

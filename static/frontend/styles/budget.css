@@ -78,7 +78,7 @@
 .budgetTable tfoot tr>td:first-child{font-weight:750}
 .budgetTable tfoot tr:nth-child(2) td{border-top:1px dashed #d5cec6;font-weight:500;color:#726459}
 .budgetTable tfoot tr:last-child td{border-top:2px solid #759197}
-.manualTable{width:100%;font-variant-numeric:tabular-nums}
+.manualTable{width:100%;min-width:630px;font-variant-numeric:tabular-nums}
 .manualTable :is(th,td):nth-child(-n+2){text-align:left;white-space:normal}
 .manualTable tbody td:nth-child(2){color:#526a68}
 .manualTable label{display:flex;align-items:center;justify-content:flex-end;gap:10px;color:#526a68;font-size:12px}
@@ -88,12 +88,8 @@
 .manualTable tfoot td{background:#e4efed;font-weight:700}
 .manualTable tfoot td:last-child{text-align:right}
 @media(max-width:760px){
-.manualTable :is(tbody,tr,td,tfoot){display:block}
-.manualTable thead{display:none}
-.manualTable tr{border-bottom:2px solid #dfe9e8;padding:8px 0}
-.manualTable tbody td{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:normal;padding:6px}
-.manualTable tbody td:nth-child(3)::before,.manualTable tbody td:last-child::before{content:attr(data-label);color:#526a68}
-.manualTable label{width:100%;justify-content:space-between}
+  .scroll table:has(.goalName) td:has(.goalActions){position:static}
+  .scroll .goalActions{flex-wrap:nowrap}
 }
 .overviewFlow{container-type:inline-size}
 .overviewFlow .overviewBand:first-child>div:nth-child(4){background:#faf4e5;color:#644b19}

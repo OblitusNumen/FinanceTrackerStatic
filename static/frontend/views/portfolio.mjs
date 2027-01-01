@@ -376,7 +376,7 @@ function holdings(){
     ${treeButton('add','',icon('plus')+' Добавить','Добавить в портфель')}</div>
     <div class="allocations" id="allocations" aria-live="polite">${allocationSummary(port)}</div>
     <div class="treeHint"><small>Нажмите на значение для правки. Enter или выход из поля сохраняет его. Меняется только выбранная доля.</small></div>
-    <div class="mobileTreeHeading">${heading}</div><div id="treeScroll"><table class="treeTable">
+    <div id="treeScroll"><table class="treeTable">
     <thead><tr>${['Категория / актив','Цель<br>в группе','Факт<br>в группе','Цель<br>в портфеле','Лоты','Цена, ₽','Стоимость, ₽','Отклонение','По цели, ₽',''].map((h,i)=>'<th>'+(i===0?heading:sortHeading('tree',i,h))+'</th>').join('')}</tr></thead>
     <tbody>${treeBody(port)}</tbody></table></div>
     <small>Отклонение = стоимость позиции − сумма по цели. Минус означает недобор, плюс — превышение цели.</small>

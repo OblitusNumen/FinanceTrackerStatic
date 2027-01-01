@@ -3,7 +3,6 @@
 .treeBar,.treeHint,.weightBox,.nodeTitle{display:flex;align-items:center;gap:8px}
 .treeBar,.treeHint{flex-wrap:wrap}
 .treeBar h2{margin:0 auto 0 0}
-.mobileTreeHeading{display:none}
 .treeHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .treeHeading .branchTools{flex:none}
 .treePanel .treeHeading .branchTools button{display:grid;place-items:center;padding:5px;color:#256553;background:white;border-radius:5px}
@@ -52,23 +51,11 @@
   #treeSummary .cards{grid-template-columns:1fr 1fr}
 }
 @media(max-width:760px){
-  #treeScroll{max-height:none;overflow:visible}
-  .treeTable,.treeTable tbody{display:block}
-  .treeTable thead{display:none}
-  .treeTable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e3ebe7;border-radius:12px;overflow:hidden;margin-bottom:10px}
-  .treeTable tr td,.treeTable tr td:first-child,.treeTable .treeOps{box-shadow:none;border:0;position:static;width:auto;min-width:0;max-width:none;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:6px}
-  .treeTable td:first-child{grid-column:span 2}
-  .treeTable .treeOps{grid-column:3;grid-row:1;white-space:nowrap;align-content:center;text-align:right}
-  .treeTable td[data-label]:before{display:block;content:attr(data-label);font-size:10px;font-weight:400;color:#647875;margin-bottom:3px}
-  .weightBox{justify-content:flex-start}
-  .treeTable tr td:first-child{position:relative;--indent:calc(min(var(--level),4)*7px)}
-  .treeTable input[data-field=name]:focus{min-width:0}
-  .nodeTitle small{max-width:116px}
+  #treeScroll{max-height:none;scroll-padding:55px 8px 18px}
+  .treeTable td:first-child{position:relative;--indent:calc(min(var(--level),6)*9px)}
+  .treeTable th:first-child,.treeTable .treeOps,.treeTable th:last-child:empty{position:static;box-shadow:none}
   .treePanel{padding:12px}
   .treeBar h2{width:100%}
-  .mobileTreeHeading{display:block;background:#f6f8f8;padding:6px 8px}
-  .mobileTreeHeading .reportSort{font-size:13px;color:#385854;background:none;padding:0}
-  .treeTable .treeOps button{width:23px}
   .treeBar button{padding:8px}
 }
 .quickAmount{background:transparent;color:inherit;padding:2px 3px;border-radius:4px;font-weight:500;border-bottom:1px dashed #88ada2;white-space:nowrap}

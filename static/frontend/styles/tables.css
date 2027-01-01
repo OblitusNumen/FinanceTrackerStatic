@@ -22,9 +22,14 @@
 .matrix .quickAmount{font:inherit;max-width:100%;padding:0 2px}
 .matrix .quickInput{max-width:100%;font:inherit}
 
+#rows{container-type:inline-size}
 #rows .scroll{max-height:none}
+@container(max-width:680px){
+  #rows table{min-width:625px}
+  #rows .scroll td:has(.actions),#rows .scroll th:last-child:empty{position:static;box-shadow:none}
+}
 #rows .opCount{display:block;margin:0 0 10px;color:#526465}
-@media(min-width:761px){
+@container(min-width:681px){
   #rows .scroll{overflow:visible}
   #rows table{table-layout:fixed;white-space:normal;overflow-wrap:anywhere}
   #rows th:first-child{width:148px}
@@ -53,7 +58,7 @@
 .sizingHead{visibility:hidden}
 .pinnedTable:has(#treeScroll){margin:0 -4px 12px}
 .pinnedTable #treeScroll{margin:0}
-@media(max-width:760px){.pinnedTable:has(#treeScroll) .pinnedHeader{display:none}}
+
 .matrixPanel .pinnedHeader{scroll-padding-left:calc(var(--label) + var(--column))}
 
 
