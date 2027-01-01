@@ -1,0 +1,111 @@
+/* Portfolio hierarchy */
+.treePanel{padding:18px 16px}
+.treeBar,.treeHint,.weightBox,.nodeTitle{display:flex;align-items:center;gap:8px}
+.treeBar,.treeHint{flex-wrap:wrap}
+.treeBar h2{margin:0 auto 0 0}
+.mobileTreeHeading{display:none}
+.treeHeading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.treeHeading .branchTools{flex:none}
+.treePanel .treeHeading .branchTools button{display:grid;place-items:center;padding:5px;color:#256553;background:white;border-radius:5px}
+.treePanel .treeHeading .branchTools button:hover{background:#deeee7}
+.treeBar button,.treeMenu button{font-size:13px}
+.treeHint{margin:12px 0}
+.treeHint small{flex:1;min-width:220px}
+.treeHint button,.treeTable button{background:transparent;color:#256553;font-size:12px;padding:4px 6px}
+.treeTable button:hover,.treeHint button:hover{background:#deeee7}
+.treeTable .remove{color:#ab523d}
+.treeTable .treeOps button{font-size:17px;width:26px;padding:3px}
+.treeTable .treeOps{position:sticky;right:0;background:#fff;box-shadow:-1px 0 #e7eceb}
+.treeTable .toggle{font-size:19px;width:22px;padding:0;flex-shrink:0}
+#treeScroll{overflow:auto;max-height:68vh;isolation:isolate;margin:0 -4px 12px;scroll-padding:65px 92px 20px 218px}
+.treeTable th,.treeTable td{padding:8px 6px;font-size:12px}
+.treeTable th{font-weight:550;line-height:1.35}
+.treeTable td:first-child,.treeTable th:first-child{min-width:212px;width:22%;text-align:left}
+.treeTable tr.branch td{color:#193535;font-weight:650}
+.treeTable tbody tr.leaf td{background:white}
+.treeTable tbody tr.branch td{background:hsl(var(--fill-hue) 34% 90%)}
+.treeTable tbody tr.branch:focus-within td{background:hsl(var(--fill-hue) 36% 85%)}
+.treeTable td:first-child{--indent:calc(min(var(--level),6)*13px)}
+.treeTable tbody tr[data-tinted] td:first-child{padding-left:15px}
+.treeTable tbody tr[data-tinted] td:first-child::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--indent);background:white;border-right:9px solid hsl(var(--accent-hue) 27% 65%);box-sizing:content-box;pointer-events:none}
+.treeTable input,:is(#treeSummary input,#fundRate){font:inherit;padding:5px 4px;line-height:1.25;color:inherit;text-align:right;background:transparent;border:1px solid transparent;border-bottom:1px dashed #b3cac0;border-radius:4px;width:84px;appearance:textfield}
+.treeTable input:hover,:is(#treeSummary input,#fundRate):hover{background:#fff;border-color:#a6c6ba}
+.treeTable input:focus,:is(#treeSummary input,#fundRate):focus{color:#173e35;background:white}
+.treeTable input::-webkit-inner-spin-button,:is(#treeSummary input,#fundRate)::-webkit-inner-spin-button{appearance:none}
+.treeTable input[data-field=weight]{width:64px}
+.treeTable input[data-field=lots]{width:54px}
+.treeTable input[data-field=name]{width:100%;text-align:left;text-overflow:ellipsis}
+.treeTable input[data-field=name]:focus{min-width:144px}
+.treeTable input[data-field=value],.treeTable input[data-field=manual]{width:102px}
+.weightBox{justify-content:flex-end;gap:3px;color:#11604c}
+.nodeTitle{padding-left:var(--indent);gap:3px}
+.nodeTitle>div{min-width:0;flex:1}
+.nodeTitle small{padding-left:5px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;max-width:175px;font-size:10px;font-weight:400}
+.leafMark{width:22px;flex-shrink:0}
+:is(#treeSummary input,#fundRate){width:100%;text-align:left;padding-left:0}
+#treeSummary article{padding:16px}
+#treeSummary .cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+.treeMenu{padding:22px;display:grid;gap:8px}
+.treeMenu button{text-align:left;padding:12px 16px}
+#treeStatus{max-width:240px}
+@media(max-width:1100px){
+  #treeSummary .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  #treeScroll{max-height:none;overflow:visible}
+  .treeTable,.treeTable tbody{display:block}
+  .treeTable thead{display:none}
+  .treeTable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #e3ebe7;border-radius:12px;overflow:hidden;margin-bottom:10px}
+  .treeTable tr td,.treeTable tr td:first-child,.treeTable .treeOps{box-shadow:none;border:0;position:static;width:auto;min-width:0;max-width:none;text-align:left;white-space:normal;overflow-wrap:anywhere;padding:6px}
+  .treeTable td:first-child{grid-column:span 2}
+  .treeTable .treeOps{grid-column:3;grid-row:1;white-space:nowrap;align-content:center;text-align:right}
+  .treeTable td[data-label]:before{display:block;content:attr(data-label);font-size:10px;font-weight:400;color:#647875;margin-bottom:3px}
+  .weightBox{justify-content:flex-start}
+  .treeTable tr td:first-child{position:relative;--indent:calc(min(var(--level),4)*7px)}
+  .treeTable input[data-field=name]:focus{min-width:0}
+  .nodeTitle small{max-width:116px}
+  .treePanel{padding:12px}
+  .treeBar h2{width:100%}
+  .mobileTreeHeading{display:block;background:#f6f8f8;padding:6px 8px}
+  .mobileTreeHeading .reportSort{font-size:13px;color:#385854;background:none;padding:0}
+  .treeTable .treeOps button{width:23px}
+  .treeBar button{padding:8px}
+}
+.quickAmount{background:transparent;color:inherit;padding:2px 3px;border-radius:4px;font-weight:500;border-bottom:1px dashed #88ada2;white-space:nowrap}
+.quickAmount:hover{background:#e8f5ef}
+.quickInput{width:102px;padding:3px 4px;font-size:13px;text-align:right}
+.treeTable input[data-field=weight]{width:60px}
+.treeTable input[data-field=weight]:focus{width:78px}
+.allocations{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-bottom:12px;font-size:13px}
+.allocated{color:#14705c}
+.allocationWarn{color:#914008;font-weight:600}
+.allocationLabel{display:block;font-size:11px;padding-left:4px;line-height:1.35}
+.allocationLabel .allocationWarn{display:block;white-space:normal}
+.issueLink{background:#fff1d9;color:#703807;text-align:left;padding:5px 9px;font-size:12px}
+.allocations>.allocationWarn{background:#fff1d9;padding:5px 9px;border-radius:8px}
+
+
+.assetSearch{position:relative;width:54%;color:#246758}
+.assetSearch>.glyph{position:absolute;top:50%;left:12px;transform:translateY(-50%);width:17px;height:17px;margin:0;pointer-events:none}
+#assetQuery{width:100%;padding:9px 10px 9px 37px;font-size:15px;background:#f0f8f5;border:1px solid #93c2b5}
+#assetQuery:focus{outline:2px solid #9dcac0;background:white}
+#assetMatches{position:absolute;top:calc(100% + 6px);left:0;width:100%;z-index:25;background:white;border:1px solid #d5e5e0;box-shadow:0 10px 26px #183a3321;border-radius:12px;max-height:min(350px,48vh);overflow:auto;overscroll-behavior:contain}
+#assetMatches button{display:flex;align-items:center;text-align:left;justify-content:space-between;width:100%;gap:12px;background:white;color:#243f3c;padding:10px 14px;border-radius:0;font-weight:400;border-bottom:1px solid #edf2f0}
+#assetMatches button[aria-selected=true]{background:#e2f2eb}
+#assetMatches button:hover{background:#edf6f3;box-shadow:none}
+#assetMatches button span{min-width:0;overflow-wrap:anywhere}
+#assetMatches button>b{white-space:nowrap}
+#assetMatches small{font-size:12px}
+#assetMatches span small:last-child{display:block}
+#assetMatches>small{display:block;padding:14px}
+.treeTable tbody tr.leaf:focus{outline:2px solid #429b83;outline-offset:-2px}
+.treeTable tbody tr.leaf:focus td{background:#e2f5ee}
+@media(max-width:760px){.assetSearch,#assetMatches{width:100%}}
+.targetProgress{display:block;width:100%;height:8px;accent-color:#278872;margin-top:12px}
+#treeSummary article:has(input){border-color:#b9d8cd}
+#treeSummary article:has(input) input{background:#f4faf8;padding-left:6px;border-radius:6px}
+#treeSummary .quoteTools button{padding:7px 8px}
+@media(max-width:760px){
+  .treeBar:has(.assetSearch) h2{width:auto}
+  #assetQuery{font-size:14px}
+}

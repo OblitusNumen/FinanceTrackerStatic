@@ -1,0 +1,21 @@
+@import url("./frontend/styles/base.css");
+@import url("./frontend/styles/portfolio.css");
+@import url("./frontend/styles/editors.css");
+@import url("./frontend/styles/charts.css");
+@import url("./frontend/styles/reports.css");
+@import url("./frontend/styles/tables.css");
+@import url("./frontend/styles/rebalance.css");
+@import url("./frontend/styles/budget.css");
+@import url("./frontend/styles/metrics.css");
+@import url("./frontend/styles/charts-extra.css");
+@import url("./frontend/styles/overview.css");
+@import url("./frontend/styles/guide.css");
+
+.welcome{max-width:680px;margin:9vh auto;padding:clamp(20px,4vw,48px)}
+.welcome h2{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:16px 0}
+.welcome p,.localTools p{line-height:1.55;color:var(--muted,#546878)}
+.welcome .row,.localTools .row{flex-wrap:wrap;gap:10px}
+.welcome .row{margin:28px 0}
+.welcome [role=alert]{color:#a12729}
+.localTools{margin-bottom:16px}
+.localTools p{margin:0 0 12px}

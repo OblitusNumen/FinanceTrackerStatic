@@ -1,0 +1,94 @@
+/* Income, spending and investment income follow the chart legend. */
+.overviewFlow .overviewBand:nth-child(2)>div{background:var(--surface);color:var(--text);border-top:3px solid var(--accent)}
+.overviewFlow .overviewBand:nth-child(2)>div:nth-child(1){--surface:#edf8f3;--text:#11604e;--accent:#19836c}
+.overviewFlow .overviewBand:nth-child(2)>div:nth-child(2){--surface:#fff4ea;--text:#8c431b;--accent:#df8043}
+.overviewFlow .overviewBand:nth-child(2)>div:nth-child(3){--surface:#f6f3fc;--text:#594187;--accent:#8261c3}
+.overviewFlow .overviewBand:nth-child(2) small{color:inherit}
+.overviewFlow .overviewBand:nth-child(2) small:first-child{font-weight:650}
+#view:is([data-page="6"],[data-page="7"]) .cards article:first-child{background:#164f48;color:white}
+#view:is([data-page="6"],[data-page="7"]) .cards article:first-child small{color:#d8eee8}
+#view:is([data-page="3"],[data-page="4"],[data-page="6"],[data-page="7"]) .pos{color:#126554}
+#view:is([data-page="3"],[data-page="4"],[data-page="6"],[data-page="7"]) .neg{color:#a13d2a}
+#view:is([data-page="3"],[data-page="4"]) .cards article:first-child{background:#e8f4ef;color:#194e42}
+#view:is([data-page="3"],[data-page="4"]) .cards article:first-child small{color:#3c6159}
+#view:is([data-page="3"],[data-page="4"]) article small{color:#526465}
+#view:is([data-page="3"],[data-page="4"]) .cards article:has(strong .neg){background:#fff1eb}
+#view[data-page="3"] section .cards{margin-bottom:0}
+#view[data-page="3"] th .reportSort{white-space:normal;line-height:1.25}
+#view[data-page="3"] .scroll :is(td,th){padding:9px 8px}
+#view[data-page="3"] td:has([data-edit="plans"]){background:white}
+#snapshotForm{background:#edf5f2;padding:12px;border-radius:12px;margin-bottom:12px}
+#snapshotForm .row{margin:0}
+.matrix .quickAmount{font:inherit;max-width:100%;padding:0 2px}
+.matrix .quickInput{max-width:100%;font:inherit}
+
+#rows .scroll{max-height:none}
+#rows .opCount{display:block;margin:0 0 10px;color:#526465}
+@media(min-width:761px){
+  #rows .scroll{overflow:visible}
+  #rows table{table-layout:fixed;white-space:normal;overflow-wrap:anywhere}
+  #rows th:first-child{width:148px}
+  #rows th:nth-child(4){width:18%}
+  #rows th:nth-child(2){width:20%}
+  #rows th:last-child{width:110px}
+  #rows .description{max-width:none;min-width:0}
+  #rows .quickAmount{white-space:normal}
+  #rows th:last-child:empty{top:0;z-index:4}
+}
+
+.capitalTools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.capitalHelp{display:block;padding:0 18px 14px}
+.matrixPanel :is(#groupPanel:not(:empty),#snapshotForm){margin:0 16px 14px;background:#f2f7f6}
+.matrix .capitalInput{--tone:#f7fbff;--ink:#274963}
+.matrix .capitalInput:hover,.matrix .capitalInput:focus-within{--tone:#edf5fc}
+.matrix .capitalInput th{position:sticky;padding-left:28px}
+.matrix .capitalInput th .glyph{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:13px;height:13px;color:#427398}
+.matrix .capitalInput .quickAmount{color:#21577f;border-bottom:1px dashed #709bbd}
+.matrix .capitalInput .quickAmount:is(:hover,:focus-visible){background:#dcecff;color:#143e64}
+
+.pinnedTable{isolation:isolate;min-width:0}
+.pinnedHeader{position:sticky;top:0;z-index:7;overflow:hidden;background:#f6f8f8;box-shadow:0 1px 0 #cedbd9}
+.pinnedHeader table{table-layout:fixed}
+.pinnedHeader th{width:auto!important;max-width:none!important}
+.sizingHead{visibility:hidden}
+.pinnedTable:has(#treeScroll){margin:0 -4px 12px}
+.pinnedTable #treeScroll{margin:0}
+@media(max-width:760px){.pinnedTable:has(#treeScroll) .pinnedHeader{display:none}}
+.matrixPanel .pinnedHeader{scroll-padding-left:calc(var(--label) + var(--column))}
+
+
+.calcPanel{container-type:inline-size}
+.calcHeading,.calcNotes{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 18px}
+.calcHeading h2{margin:0}
+#calcState{display:inline-flex;align-items:center;gap:5px;color:#37685c}
+#calcState .glyph{width:15px;height:15px}
+#calcState.pending{color:#96511f}
+#calc{display:grid;grid-template-columns:minmax(175px,280px) auto minmax(294px,1fr);align-items:end;gap:10px;margin:20px 0}
+#calc fieldset,#calc legend{border:0;min-width:0;margin:0;padding:0}
+#calc fieldset{margin-left:clamp(8px,2cqw,30px);max-width:440px}
+#calc .calcCash,#calc legend{font-weight:600;color:#405c58;font-size:13px}
+.calcCash span,.calcModes{display:flex;align-items:center;height:48px;margin-top:7px;border-radius:11px}
+.calcCash span{background:white;border:1px solid #c7d9d4;padding:0 14px;gap:8px}
+.calcCash span:focus-within{border-color:#237c68;box-shadow:0 0 0 3px #def3eb}
+#calc .calcCash input{appearance:textfield;min-width:0;width:100%;margin:0;border:0;padding:0;font:650 20px system-ui;color:#183e37;box-shadow:none;outline:0}
+.calcCash input::-webkit-inner-spin-button{appearance:none}
+.calcCash b{font-size:18px;color:#5a7770}
+.calcModes{padding:4px;background:#edf3f1;gap:3px}
+.calcModes label{position:relative;flex:1;cursor:pointer}
+.calcModes input{position:absolute;width:1px;height:1px;opacity:0}
+.calcModes span{display:grid;place-items:center;height:40px;border-radius:8px;color:#4e6761;font-weight:600;text-align:center}
+.calcModes label:hover span{background:#e2ece9}
+.calcModes input:checked+span{background:white;color:#105d4e;box-shadow:0 1px 4px #16393126}
+.calcModes input:focus-visible+span{outline:2px solid #287766}
+#calc button{display:flex;gap:8px;align-items:center;justify-content:center;height:48px;border-radius:11px;padding:0 18px;background:#08634f;color:white;font-size:15px;font-weight:650;box-shadow:0 2px 5px #0f443529}
+#calc button:hover{background:#064d3e}
+#calc button:focus-visible{outline:3px solid #55b39f;outline-offset:3px}
+#calc button .glyph{width:17px;height:17px}
+.calcNotes{padding-top:13px;border-top:1px solid #e4edeb}
+.calcNotes summary{cursor:pointer;color:#285d53;font-size:13px;font-weight:600}
+.calcNotes details[open]{flex-basis:100%}
+.calcNotes p{font-size:13px;max-width:95ch;margin:9px 0}
+.calcNotes small{color:#536b66}
+@container(max-width:790px){#calc{grid-template-columns:1fr auto;gap:14px 10px}#calc fieldset{grid-column:1/-1;margin-left:0;max-width:none}}
+@container(max-width:520px){#calc{grid-template-columns:1fr;margin:14px 0}.calcModes span{font-size:12px}}
+
