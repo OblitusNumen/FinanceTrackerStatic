@@ -122,6 +122,7 @@ function instructions(id){
     )
     case 'metrics':return list(
       t('Введите название показателя в поиск. Добавьте нужные ряды и выберите основной. Для сравнения удобнее брать показатели в одинаковых единицах.','Search for a metric. Add series and select the main one. Comparing metrics in the same units is easier.'),
+      t('Чтобы изменить или удалить свой показатель, откройте «Мои формулы» и нажмите карандаш рядом с названием. Если удаление затронет наборы графиков, приложение перечислит их перед подтверждением.','To edit or delete a custom metric, open My formulas and click the pencil next to its name. The confirmation lists any affected presets.'),
       t('Выберите период в верхней панели. Потяните мышью, чтобы измерить изменение. Средняя кнопка перемещает график, сброс возвращает исходный масштаб.','Choose a period in the toolbar. Drag to measure a change. Pan with the middle mouse button and reset to restore the scale.'),
       t('В «Рядах» включите среднее, линейный или экспоненциальный тренд. Значения под курсором относятся к выбранной дате. За пределами графика показаны последние значения.','In Series, turn on the average, linear or exponential trend. Hover for values at a date. Outside the chart you see the latest values.')
     )+example('Изменение капитала и переоценка за месяц могут использовать оценку между снимками или продолжение последнего темпа роста. Для точной сверки используйте снимки в «Капитале».','Monthly changes and revaluation may use interpolation or extrapolation. For exact checks use snapshots in Capital.')

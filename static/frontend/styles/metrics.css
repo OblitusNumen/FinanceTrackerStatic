@@ -174,3 +174,6 @@ tr:has([data-goal-state="short"]){--goal-bg:#fff6d9;--goal-ink:#815b11}
 #metricDialog footer{display:flex;gap:10px;justify-content:flex-end}
 #formulaError{color:#932f2d}
 .sheet textarea[aria-label^="Статьи"]{height:84px}
+#metricResults button[data-edit-formula]{width:28px;min-width:28px;padding:5px;color:#22645b}
+#metricDialog #deleteFormula{margin-right:auto;color:#992d36;background:#fce8e7}
+#metricDialog footer{flex-wrap:wrap}

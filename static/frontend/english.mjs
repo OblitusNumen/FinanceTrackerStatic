@@ -538,6 +538,10 @@ JSON раздела|Section JSON
 Код показателя|Metric ID
 Единица|Unit
 Новый показатель|New metric
+Изменить показатель|Edit metric
+Показатель изменён|Metric updated
+Показатель удалён|Metric deleted
+Показатель добавлен|Metric added
 Добавить показатель|Add metric
 Выберите из списка|Choose from list
 Приблизить|Zoom in

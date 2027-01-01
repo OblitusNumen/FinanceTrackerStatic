@@ -5,7 +5,7 @@ import { monthLabel, reportDate, shift, today } from '../domain/periods.mjs'
 import { sum } from '../domain/common.mjs'
 import { exponentialFit, linearFit } from '../analytics/trends.mjs'
 import { metricCatalog, metricSeries } from '../analytics/registry.mjs'
-import { checkMetricData, compileMetric } from '../analytics/formulas.mjs'
+import { changeFormula, compileMetric } from '../analytics/formulas.mjs'
 import { save } from '../actions.mjs'
 import { render } from '../render.mjs'
 import { toast } from '../components/feedback.mjs'
@@ -23,6 +23,7 @@ function seriesColor(i){
   return ['#136e60','#bd5b21','#4b65ba','#a84179','#876324','#287da7'][i]||('hsl('+Math.round(i*137.508%360)+' 57% 42%)')
 }
 const plotPaths={
+  edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
   favorite:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
   pan:'M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4',
   select:'M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M11 3h2M3 11v2M21 11v2M11 21h2',
@@ -77,7 +78,7 @@ function metricGroups(query=''){
       const chosen=ui.metricKeys.includes(item.id)
       const add=!chosen&&item.percent===activeMetrics[ui.primary].percent
       const title=chosen?'Сделать основным':add?'Заменить основной график':'Переключить шкалу и заменить все графики'
-      return `<div class="metricOption" style="--series:${seriesColor(ui.metricKeys.indexOf(item.id))}">${plotButton('favorite',favorites.has(item.id)?'Убрать из избранного':'В избранное',`data-favorite="${i}" aria-pressed="${favorites.has(item.id)}"`)}<button data-metric="${i}"  title="${title} · ${esc(item.id)}" aria-pressed="${chosen}">${esc(item.label)}</button>${chosen?fitButtons(item,ui.metricKeys.indexOf(item.id)):add?plotButton('add','Добавить график','data-append="'+i+'"'):''}</div>`
+      return `<div class="metricOption" style="--series:${seriesColor(ui.metricKeys.indexOf(item.id))}">${plotButton('favorite',favorites.has(item.id)?'Убрать из избранного':'В избранное',`data-favorite="${i}" aria-pressed="${favorites.has(item.id)}"`)}<button data-metric="${i}"  title="${title} · ${esc(item.id)}" aria-pressed="${chosen}">${esc(item.label)}</button>${item.deps?plotButton('edit','Изменить показатель',`data-edit-formula="${i}"`):''}${chosen?fitButtons(item,ui.metricKeys.indexOf(item.id)):add?plotButton('add','Добавить график','data-append="'+i+'"'):''}</div>`
     }).join('')
     return `<details data-group="${esc(group)}" ${open?'open':''}><summary>${esc(group)}<small>${items.length}</small></summary>${buttons}</details>`
   }).join('')||'<p>Совпадений нет.</p>'
@@ -501,13 +502,20 @@ function metricMenu(){
     <select id="chooseSet" aria-label="Наборы графиков"><option value="">Наборы</option>${(dataset.data.metricSets||[]).map((s,i)=>`<option value="${i}">${esc(s.name)}</option>`).join('')}</select>
     <button class="light" id="saveSet" title="Сохранить текущие ряды и тренды">Сохранить набор</button></div>`
 }
-function formulaEditor(){
+function formulaEditor(previous=null){
+  const restore=rememberPicker()
   const dialog=$('metricDialog')
-  dialog.innerHTML=`<h2>Новый показатель</h2><div class="row"><label>Название<input id="formulaName" maxlength="80"></label><label>Единица<select id="formulaUnit"><option>₽</option><option>%</option></select></label></div>
+  dialog.innerHTML=`<h2>${previous?'Изменить показатель':'Новый показатель'}</h2><div class="row"><label>Название<input id="formulaName" maxlength="80"></label><label>Единица<select id="formulaUnit"><option>₽</option><option>%</option></select></label></div>
     <label>Добавить показатель<select id="operand"><option value="">Выберите из списка</option>${metricOptions.map((item,i)=>item.deps?'':`<option value="${i}">${esc(item.group+' · '+item.label)}</option>`).join('')}</select></label>
     <label>Формула<textarea id="formulaText" rows="3" placeholder="[income] - [expense]"></textarea></label>
     <small>Доступны +, −, *, / и скобки. Для процентов используйте долю, например [net] / [income].</small>
-    <p id="formulaError" role="alert"></p><footer><button class="light" id="closeFormula">Отмена</button><button id="addFormula">Добавить</button></footer>`
+    <p id="formulaError" role="alert"></p><footer>${previous?'<button class="danger" id="deleteFormula">Удалить</button>':''}<button class="light" id="closeFormula">Отмена</button><button id="addFormula">${previous?'Сохранить':'Добавить'}</button></footer>`
+  if(previous){
+    $('formulaName').value=previous.name
+    $('formulaUnit').value=previous.unit
+    $('formulaText').value=previous.expression
+    $('deleteFormula').onclick=()=>submit(null)
+  }
   dialog.showModal()
   $('operand').onchange=e=>{
     if(!e.target.value)return
@@ -517,17 +525,47 @@ function formulaEditor(){
     input.focus()
   }
   $('closeFormula').onclick=()=>dialog.close()
-  $('addFormula').onclick=async()=>{
-    const f={name:$('formulaName').value.trim(),unit:$('formulaUnit').value,expression:$('formulaText').value.trim().replaceAll('−','-')}
-    const next={...dataset.data,formulas:[...dataset.data.formulas||[],f]}
+  $('addFormula').onclick=()=>submit({name:$('formulaName').value.trim(),unit:$('formulaUnit').value,
+    expression:$('formulaText').value.trim().replaceAll('−','-')})
+  async function submit(f){
+    const buttons=dialog.querySelectorAll('footer button')
     try{
-      checkMetricData(next)
-      const compiled=compileMetric(f.expression,new Map())
-      for(const id of compiled.deps)if(!metricOptions.some(x=>!x.deps&&x.id===id))throw Error('Неизвестный показатель — '+id)
-      await save(next,'Показатель добавлен')
-      ui.metricKeys=['formula:'+f.name];ui.primary=0;ui.metricWindow=0
+      const {next,detached}=changeFormula(dataset.data,previous,f)
+      if(f){
+        const compiled=compileMetric(f.expression,new Map())
+        for(const id of compiled.deps)if(!metricOptions.some(x=>!x.deps&&x.id===id))throw Error('Неизвестный показатель — '+id)
+      }
+      const en=ui.language==='en'
+      if(!f||detached.length){
+        const question=!f?(en?`Delete “${previous.name}”?`:`Удалить показатель «${previous.name}»?`):
+          (en?'Change the unit?':'Изменить единицу измерения?')
+        const note=detached.length?(en?' The series will be removed from these presets. Empty presets will be deleted. ':' Показатель будет исключён из следующих наборов. Пустые наборы будут удалены. ')+detached.join(', '):''
+        if(!confirm(question+note))return
+      }
+      buttons.forEach(b=>b.disabled=true)
+      const keys=ui.metricKeys,primary=keys[ui.primary]
+      const old=previous&&'formula:'+previous.name,id=f&&'formula:'+f.name
+      await save(next,!f?'Показатель удалён':previous?'Показатель изменён':'Показатель добавлен')
+      if(previous){
+        if(old!==id){
+          if(id&&metricFits.has(old))metricFits.set(id,metricFits.get(old))
+          metricFits.delete(old)
+        }
+        const remap=k=>k===old?id:k
+        ui.metricKeys=keys.map(remap).filter(Boolean)
+        if(f&&previous.unit!==f.unit&&keys.includes(old)){
+          ui.metricKeys=primary===old?[id]:ui.metricKeys.filter(k=>k!==id)
+        }
+        ui.primary=Math.max(0,ui.metricKeys.indexOf(remap(primary)))
+      }else{
+        ui.metricKeys=[id];ui.primary=0;ui.metricWindow=0
+      }
       render()
-    }catch(error){$('formulaError').textContent=error.message}
+      if(previous)restore()
+    }catch(error){
+      buttons.forEach(b=>b.disabled=false)
+      $('formulaError').textContent=error.message
+    }
   }
 }
 document.addEventListener('change',e=>{
@@ -548,6 +586,11 @@ document.addEventListener('click',async e=>{
   if(!b)return
   try{
     if(b.id==='newFormula')return formulaEditor()
+    if(b.dataset.editFormula!=null){
+      const metric=metricOptions[+b.dataset.editFormula]
+      const formula=dataset.data.formulas?.find(f=>'formula:'+f.name===metric.id)
+      if(formula)return formulaEditor(formula)
+    }
     if(b.id==='saveSet'){
       const name=prompt(translate('Название набора графиков'))?.trim()
       if(!name)return
